@@ -1,17 +1,59 @@
-# Akhil Thomas portfolio (HTML, CSS and JavaScript)
+# Akhil Thomas | Portfolio
 
-No build step. Open `index.html` in a browser to see the site.
+My personal portfolio: a responsive, animated single-page site in plain HTML, CSS and JavaScript, with no frameworks and no build step.
 
-- `index.html`: the text and layout
-- `styles.css`: the styling, with the main colours at the top
-- `script.js`: your details, skill notes and demo data at the top, then the page code
-- `portrait.js`: the portrait made of code symbols
-- `favicon.svg`: the browser tab icon
+**Live site:** https://www.akhilthomasofficial.in
 
-## Publish
+## What's on it
 
-Keep the files together in one folder with `index.html` at the top level.
+- **Opening animation:** curly braces stretch around my stack, settle on my name, then part like a curtain
+- **Portrait in code symbols:** drawn on a canvas; the symbols move away from the mouse and scatter on a click
+- **At a glance:** experience timeline, a stack of cards to shuffle, and a live clock for Kochi
+- **Results, projects and skills**
+- **Three demos that run in the browser with made-up data:** a role-based rate limiter, a MongoDB error handler and a form built from JSON
+- **Light and dark mode**, following the visitor's device
+- **Reduced motion:** animations switch off for visitors who ask their device for less movement
 
-- **Netlify**: drag the folder onto https://app.netlify.com/drop
-- **GitHub Pages**: push the files to a repository, then choose the branch under Settings, Pages
-- **Your own hosting**: upload the files to the site's public folder, often called `public_html`
+## Run it locally
+
+```bash
+git clone https://github.com/akhilthomas-git/portfolio.git
+cd portfolio
+```
+
+Open `index.html` in a browser. There is nothing to install.
+
+## Files
+
+| File | What it holds |
+| --- | --- |
+| `index.html` | The text and layout, and the opening animation's script |
+| `styles.css` | All styling, with the main colours at the top |
+| `script.js` | Details, skill notes and demo data at the top, then the page code |
+| `portrait.js` | The portrait's symbol map and drawing code |
+| `favicon.svg` | The browser tab icon |
+
+## Change the content
+
+| To change | Edit |
+| --- | --- |
+| Name, email, links, TCS joining month | `ME` at the top of `script.js` |
+| Stack cards | `stack` in `script.js` |
+| Main green | `--hot` (blocks and accents) and `--hotink` (text) at the top of `styles.css` |
+| Words in the opening animation | `words` in `index.html` |
+| Projects and results | The matching sections in `index.html` |
+
+## Deployment
+
+The site is hosted on Azure Static Web Apps. Every push to `main` publishes it through the GitHub Actions workflow in `.github/workflows`, usually within a minute or two.
+
+To undo a change, revert its commit and push:
+
+```bash
+git revert <commit-id>
+git push
+```
+
+## Contact
+
+[akhilthomasinfo@gmail.com](mailto:akhilthomasinfo@gmail.com) · [GitHub](https://github.com/akhilthomas-git) · [LinkedIn](https://linkedin.com/in/akhil-thomas-2029061b3)
