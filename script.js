@@ -944,29 +944,24 @@ const defs = {
     });
   }
 
-  /* The job label: drag and throw it, or tap to toss it. It falls, bounces inside the first screen, then springs back to its place */
+  /* The job label: drag it and it stays where it is dropped. A quick flick makes it glide, bounce off the edges and stop there; a tap makes it hop */
   {
     const pill = document.querySelector('.hero .now'),
       hero = pill.closest('.hero');
+    const TILT = -6,
+      level = () => Math.round((a - TILT) / 360) * 360 + TILT;
     let x = 0,
       y = 0,
-      a = 0,
+      a = TILT,
       vx = 0,
       vy = 0,
       va = 0,
-      mode = '',
       grab = null,
       last = 0,
-      still = 0,
       frame = 0;
     const place = () => {
       pill.style.translate = `${x}px ${y}px`;
       pill.style.rotate = `${a}deg`;
-    };
-    const rest = () => {
-      x = y = a = vx = vy = va = 0;
-      mode = '';
-      pill.style.translate = pill.style.rotate = '';
     };
     const box = () => {
       const l = -hero.getBoundingClientRect().left - pill.offsetLeft + 12,
@@ -980,55 +975,41 @@ const defs = {
     };
     const step = (now) => {
       const dt = Math.min(0.03, Math.max(0, (now - last) / 1000)),
-        upright = Math.round(a / 360) * 360;
+        b = box(),
+        slow = Math.exp(-4.5 * dt);
       last = now;
-      if (mode === 'home') {
-        vx += (-x * 90 - vx * 11) * dt;
-        vy += (-y * 90 - vy * 11) * dt;
-        x += vx * dt;
-        y += vy * dt;
-        a += (upright - a) * Math.min(1, dt * 10);
-        if (Math.hypot(x, y) < 0.5 && Math.hypot(vx, vy) < 8) return rest();
-      } else {
-        const b = box();
-        vy += 2200 * dt;
-        x += vx * dt;
-        y += vy * dt;
-        a += va * dt;
-        const hit = (v) => {
-          if (Math.abs(v) > 260) squish(pill);
-        };
-        if (x < b.l || x > b.r) {
-          x = x < b.l ? b.l : b.r;
-          hit(vx);
-          vx *= -0.7;
-          va *= -0.7;
-        }
-        if (y < b.t) {
-          y = b.t;
-          hit(vy);
-          vy = Math.abs(vy) * 0.6;
-        }
-        if (y > b.b) {
-          y = b.b;
-          hit(vy);
-          vy = vy > 130 ? -vy * 0.58 : 0;
-          vx *= vy ? 0.85 : 0.95;
-          va *= 0.6;
-        }
-        if (y > b.b - 2) a += (upright - a) * Math.min(1, dt * 12);
-        still = y > b.b - 2 && Math.abs(vx) < 25 && Math.abs(vy) < 60 ? still + dt : 0;
-        if (still > 1.2) {
-          mode = 'home';
-          vx = vy = va = 0;
-        }
+      x += vx * dt;
+      y += vy * dt;
+      a += va * dt;
+      vx *= slow;
+      vy *= slow;
+      va *= slow;
+      const hit = (v) => {
+        if (Math.abs(v) > 260) squish(pill);
+      };
+      if (x < b.l || x > b.r) {
+        x = x < b.l ? b.l : b.r;
+        hit(vx);
+        vx *= -0.7;
+        va *= -0.7;
+      }
+      if (y < b.t || y > b.b) {
+        y = y < b.t ? b.t : b.b;
+        hit(vy);
+        vy *= -0.7;
+        va *= -0.7;
+      }
+      if (Math.abs(va) < 60) a += (level() - a) * Math.min(1, dt * 10);
+      if (Math.hypot(vx, vy) < 8 && Math.abs(va) < 8 && Math.abs(level() - a) < 0.2) {
+        vx = vy = va = 0;
+        a = TILT;
+        place();
+        return;
       }
       place();
       frame = requestAnimationFrame(step);
     };
     const go = () => {
-      mode = 'loose';
-      still = 0;
       last = performance.now();
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(step);
@@ -1064,7 +1045,7 @@ const defs = {
       grab.t = now;
       x = Math.min(b.r, Math.max(b.l, e.clientX - grab.dx));
       y = Math.min(b.b, Math.max(b.t, e.clientY - grab.dy));
-      if (!calm) a += (Math.round(a / 360) * 360 + Math.max(-16, Math.min(16, vx / 60)) - a) * 0.2;
+      if (!calm) a += (level() + Math.max(-16, Math.min(16, vx / 60)) - a) * 0.2;
       place();
     });
     const drop = (e) => {
@@ -1072,28 +1053,27 @@ const defs = {
       const { moved, t } = grab;
       grab = null;
       pill.classList.remove('held');
-      if (calm) return rest();
-      if (e.type === 'pointercancel') vx = vy = va = 0;
-      else if (!moved) {
-        vx = (Math.random() - 0.5) * 700;
-        vy = -950;
-        va = vx < 0 ? -380 : 380;
-      } else {
-        if (performance.now() - t > 90) vx = vy = 0;
+      if (calm) return;
+      va = 0;
+      if (e.type === 'pointercancel') vx = vy = 0;
+      else if (!moved) hop(pill);
+      else {
+        if (performance.now() - t > 90 || Math.hypot(vx, vy) < 600) vx = vy = 0;
         const cap = (v) => Math.max(-2600, Math.min(2600, v));
         vx = cap(vx);
         vy = cap(vy);
         va = Math.max(-540, Math.min(540, vx * 0.35));
       }
-      if (e.type === 'pointercancel' && !moved && !x && !y) return rest();
       go();
     };
     pill.addEventListener('pointerup', drop);
     pill.addEventListener('pointercancel', drop);
     addEventListener('resize', () => {
-      if (!grab) {
-        cancelAnimationFrame(frame);
-        rest();
+      if (!grab && (x || y)) {
+        const b = box();
+        x = Math.min(b.r, Math.max(b.l, x));
+        y = Math.min(b.b, Math.max(b.t, y));
+        place();
       }
     });
     hop(pill, 2300);
