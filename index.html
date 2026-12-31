@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Akhil Thomas, full-stack developer</title>
+    <meta
+      name="description"
+      content="Akhil Thomas is a full-stack MERN developer in Kochi with 6+ years at TCS, building web applications with React, Node.js, Express and MongoDB."
+    />
+    <meta property="og:title" content="Akhil Thomas, full-stack developer" />
+    <meta
+      property="og:description"
+      content="Akhil Thomas is a full-stack MERN developer in Kochi with 6+ years at TCS, building web applications with React, Node.js, Express and MongoDB."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <main id="top">
+        <section class="hero">
+          <h1>
+            <span
+              >Hi, I’m
+              <span class="face" id="face"
+                ><svg viewBox="0 0 100 100" role="img" aria-label="A smiling face made of curly braces">
+                  <g fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M25 24q-9 0-9 10v7q0 9-7 9 7 0 7 9v7q0 10 9 10M75 24q9 0 9 10v7q0 9 7 9-7 0-7 9v7q0 10-9 10" />
+                    <path d="M38 63q12 11 24 0" />
+                  </g>
+                  <g class="lids">
+                    <g id="eyes">
+                      <circle cx="39" cy="46" r="6.5" />
+                      <circle cx="61" cy="46" r="6.5" />
+                    </g>
+                  </g></svg
+              ></span>
+              <b class="me" data-name>Akhil Thomas</b></span
+            ><span><small>I’m a</small> full-stack developer</span
+            ><span><b data-years style="font-weight: inherit">6+</b> years at TCS.</span>
+          </h1>
+          <div class="cta">
+            <a class="btn" href="#contact">Get in touch</a>
+            <p>
+              I build fast, dependable web applications with React, Node.js, Express and MongoDB, and I’m now exploring AI agents
+              with LangGraph.js.
+            </p>
+            <span class="now"
+              ><i></i><span>System Engineer in Kochi, runs on chai</span
+              ><svg viewBox="0 0 24 28" aria-hidden="true">
+                <path d="M6.5 15h11l-1.2 10h-8.6z" fill="#d98a48" stroke="none" />
+                <path d="M5 11h14l-2 15H7z" />
+                <path class="steam" d="M9.5 8q-2-2 0-4M14.5 8q-2-2 0-4" /></svg
+            ></span>
+          </div>
+          <a class="cue" href="#about" aria-label="Go to the next section"
+            ><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 3v25M4 20l8 8 8-8" /></svg
+          ></a>
+          <svg class="orn r" viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M10 100A90 90 0 0 1 110 20" stroke-dasharray="1 9" />
+            <circle class="o" cx="39" cy="45" r="6" />
+          </svg>
+        </section>
+
+        <section class="bento screen" id="about" aria-label="At a glance">
+          <article class="card">
+            <h2>My experience</h2>
+            <p class="since">
+              <b data-years>6+</b><span>years<br />at TCS</span>
+            </p>
+            <ol class="time" id="time-line">
+              <li>
+                System Engineer, TCS<span>2020 to now, Kochi</span
+                ><i style="--from: var(--join); --to: var(--now); --c: var(--hot)"></i>
+              </li>
+              <li>
+                Master of Computer Applications<span>2021 to 2023, SASTRA University</span
+                ><i style="--from: 2021; --to: 2023; --c: var(--ink); --d: 0.15s"></i>
+              </li>
+              <li>
+                Bachelor of Computer Applications<span>2017 to 2020, Mahatma Gandhi University</span
+                ><i style="--from: 2017; --to: 2020; --c: var(--ghost); --d: 0.3s"></i>
+              </li>
+            </ol>
+            <div class="axis" aria-hidden="true"><span>2017</span><span>Now</span></div>
+          </article>
+          <article class="card">
+            <h2>My stack</h2>
+            <button id="mix" aria-label="Shuffle the stack cards">Shuffle</button>
+            <div class="fan" id="fan"></div>
+            <p class="cap" id="cap" aria-live="polite"></p>
+          </article>
+          <article class="card graph" id="agent">
+            <h2>What I’m exploring</h2>
+            <ul class="slides" id="slides" tabindex="0" aria-label="Topics I’m exploring">
+              <li>
+                <h3>AI agents on Node.js</h3>
+                <p>Building agents with LangGraph.js, Node and MongoDB.</p>
+              </li>
+              <li>
+                <h3>IAM with SailPoint</h3>
+                <p>Identity governance, and SailPoint’s certification path.</p>
+              </li>
+            </ul>
+            <div class="dots" id="topics" role="group" aria-label="Choose a topic">
+              <button type="button" aria-current="true" aria-label="AI agents on Node.js"></button
+              ><button type="button" aria-label="IAM with SailPoint"></button>
+            </div>
+          </article>
+          <article class="card clock" id="clock">
+            <h2>My local time</h2>
+            <svg viewBox="0 0 330 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g class="stars">
+                <circle cx="48" cy="92" r="2" />
+                <circle cx="92" cy="66" r="1.5" style="--d: -0.6s" />
+                <circle cx="128" cy="132" r="2" style="--d: -1.1s" />
+                <circle cx="196" cy="150" r="1.5" style="--d: -0.3s" />
+                <circle cx="226" cy="118" r="2.2" style="--d: -1.4s" />
+                <circle cx="292" cy="82" r="1.6" style="--d: -0.8s" />
+                <circle cx="76" cy="158" r="1.6" style="--d: -1.8s" />
+              </g>
+              <path
+                d="M35 205a130 118 0 0 1 260 0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-dasharray="2 8"
+                stroke-linecap="round"
+                opacity=".6"
+              />
+              <g id="orb" transform="translate(165 87)" stroke-linecap="round">
+                <circle r="38" fill="transparent" />
+                <g class="sun">
+                  <path
+                    class="rays"
+                    d="M0-29v-6M0 29v6M-29 0h-6M29 0h6M20.5-20.5l4.2-4.2M-20.5 20.5l-4.2 4.2M-20.5-20.5l-4.2-4.2M20.5 20.5l4.2 4.2"
+                    stroke="#ff6b12"
+                    stroke-width="4"
+                  />
+                  <circle r="23" fill="#ff6b12" />
+                  <circle cx="-8" cy="-3" r="2.6" />
+                  <circle cx="8" cy="-3" r="2.6" />
+                  <path d="M-8 7q8 8 16 0" fill="none" stroke="#000" stroke-width="2.6" />
+                  <path class="shades" d="M-18-8h36v3q-1 8-9 8-7 0-8-7h-2q-1 7-8 7-8 0-9-8z" />
+                </g>
+                <g class="moon">
+                  <circle r="23" fill="#fff" />
+                  <g fill="#d9d5d2">
+                    <circle cx="-11" cy="-13" r="4" />
+                    <circle cx="14" cy="11" r="3.5" />
+                    <circle cx="6" cy="-16" r="2.4" />
+                  </g>
+                  <path d="M-12-2q4 4 8 0M4-2q4 4 8 0" fill="none" stroke="#000" stroke-width="2.4" />
+                  <circle cy="9" r="3" />
+                  <g class="zz" fill="#fff" font-family="Albert Sans,sans-serif" font-weight="700">
+                    <text x="24" y="-16" font-size="14">z</text>
+                    <text x="34" y="-27" font-size="10">z</text>
+                  </g>
+                </g>
+              </g>
+              <path class="cloud" d="M66 150a9 9 0 0 1 2-18 14 14 0 0 1 26-4 11 11 0 0 1 14 22z" />
+              <path d="M228 212q36-18 130 0z" fill="#17c97b" />
+              <g class="palm" fill="none" stroke-linecap="round">
+                <path d="M280 203q8-26-2-48" stroke="#a8673a" stroke-width="5" />
+                <path
+                  d="M278 155q-14-12-28 4M278 155q-8-18-24-15M278 155q4-18 20-16M278 155q16-10 27 6M278 155q-10 4-12 18M278 155q12 4 13 17"
+                  stroke="#17c97b"
+                  stroke-width="5"
+                />
+                <circle cx="275" cy="159" r="3.5" fill="#a8673a" />
+                <circle cx="282" cy="160" r="3.5" fill="#a8673a" />
+              </g>
+              <g transform="translate(88 207)">
+                <g class="boat">
+                  <path d="M-24-4v-9q24-18 48 0v9z" fill="#e2b06a" />
+                  <path class="panes" d="M-16-12h8v6h-8zM-4-12h8v6h-8zM8-12h8v6H8z" />
+                  <path d="M-42-11q8 7 18 7h48q10 0 18-7-4 19-18 19h-48q-14 0-18-19z" fill="#8a4a24" />
+                </g>
+              </g>
+              <path
+                class="sea"
+                d="M-120 211q15-7 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0V400H-120z"
+              /></svg
+            ><button id="spin" aria-label="Play a whole day in Kochi">Spin the day</button>
+            <div><b id="time">--:--</b><span id="mood"></span><span>Kochi, India, UTC+5:30</span></div>
+          </article>
+          <article class="card how" id="process">
+            <h2>How I work</h2>
+            <ul class="pane slides" id="pane" tabindex="0" aria-label="How I work, step by step"></ul>
+            <div class="steps" id="steps" role="group" aria-label="Steps in my process"></div>
+          </article>
+          <svg class="orn" viewBox="0 0 120 120" aria-hidden="true">
+            <path
+              d="M50 10q-20 0-20 20v12q0 18-16 18 16 0 16 18v12q0 20 20 20M74 10q20 0 20 20v12q0 18 16 18-16 0-16 18v12q0 20-20 20"
+            />
+            <circle class="o" cx="62" cy="60" r="6" />
+          </svg>
+        </section>
+
+        <section id="results">
+          <div class="screen">
+            <div class="lead">
+              <h2>What changed because of the work</h2>
+              <p>Results from my projects at Tata Consultancy Services, including work for a renowned airline.</p>
+            </div>
+            <ul class="nums" id="nums">
+              <li>
+                <b data-n="90">90%</b>
+                <div>
+                  <h3>Less manual data entry</h3>
+                  <p>An API reads the Excel files instead.</p>
+                </div>
+              </li>
+              <li>
+                <b data-n="60">60%</b>
+                <div>
+                  <h3>Less processing time</h3>
+                  <p>Users edit data without the support team.</p>
+                </div>
+              </li>
+              <li>
+                <b data-n="50">50%</b>
+                <div>
+                  <h3>Less development time</h3>
+                  <p>A dynamic form builder in React and Redux.</p>
+                </div>
+              </li>
+              <li>
+                <b data-n="35">35%</b>
+                <div>
+                  <h3>Faster data retrieval</h3>
+                  <p>Tuned MongoDB queries and indexes.</p>
+                </div>
+              </li>
+            </ul>
+            <svg class="orn r" viewBox="0 0 120 120" aria-hidden="true">
+              <path d="M10 20v90h100M30 40l24 26 18-10 32 38" />
+              <circle class="o" cx="104" cy="94" r="6" />
+            </svg>
+          </div>
+          <div class="screen">
+            <h2>Projects behind those results</h2>
+            <ul class="jobs">
+              <li>
+                <h3>Identity and access management rebuild</h3>
+                <div>
+                  <p>
+                    Redesigned the interface around a reusable set of atomic components, with Redux handling live updates. Lazy
+                    loading and leaner rendering cut page load time by 40%.
+                  </p>
+                  <p class="uses">React, Redux, React Router, Tailwind CSS, Axios</p>
+                </div>
+              </li>
+              <li>
+                <h3>Payment integration application</h3>
+                <div>
+                  <p>
+                    Built the React application from scratch and shaped the interface directly with stakeholders. Its customizable
+                    components make later changes quicker.
+                  </p>
+                  <p class="uses">React, Redux, React Router, Axios</p>
+                </div>
+              </li>
+              <li>
+                <h3>Excel to SQL data platform</h3>
+                <div>
+                  <p>
+                    A REST API that collects data from Excel files, transforms it and loads it into a SQL database, ready to use.
+                  </p>
+                  <p class="uses">Node.js, Express, SQL, xlsx</p>
+                </div>
+              </li>
+            </ul>
+            <svg class="orn" viewBox="0 0 120 120" aria-hidden="true">
+              <path d="M40 30L10 60l30 30M80 30l30 30-30 30M68 20L52 100" />
+              <circle class="o" cx="52" cy="100" r="6" />
+            </svg>
+          </div>
+          <div class="screen" id="skills">
+            <div class="kit" id="kit">
+              <div class="kit-top">
+                <h2>
+                  What I
+                  <span
+                    >build<svg id="stroke" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M4 13Q60 3 104 9t92-3" /></svg
+                  ></span>
+                  with
+                </h2>
+                <button id="lucky" type="button">Surprise me</button>
+                <div id="quip" role="status">
+                  <span id="qicon" aria-hidden="true"
+                    ><svg viewBox="0 0 32 32" stroke="#fff">
+                      <path d="M11 5q-4 0-4 4v3q0 4-4 4 4 0 4 4v3q0 4 4 4M21 5q4 0 4 4v3q0 4 4 4-4 0-4 4v3q0 4-4 4" /></svg
+                  ></span>
+                  <p><b id="qname">Pick a skill.</b> <span id="qjoke">Each one has something to say.</span></p>
+                </div>
+              </div>
+              <div class="lit" id="lit">
+                <div class="skills">
+                  <h3>Languages</h3>
+                  <ul>
+                    <li><button type="button">JavaScript</button></li>
+                    <li><button type="button">TypeScript</button></li>
+                    <li><button type="button">SQL</button></li>
+                    <li><button type="button">HTML</button></li>
+                    <li><button type="button">CSS</button></li>
+                    <li><button type="button">Java</button></li>
+                    <li><button type="button">C++</button></li>
+                    <li><button type="button">C</button></li>
+                  </ul>
+                </div>
+                <div class="skills">
+                  <h3>AI</h3>
+                  <ul>
+                    <li><button type="button">LangGraph.js</button></li>
+                    <li><button type="button">AI agents</button></li>
+                    <li><button type="button">LLM APIs</button></li>
+                    <li><button type="button">RAG</button></li>
+                    <li><button type="button">Prompt engineering</button></li>
+                  </ul>
+                </div>
+                <div class="skills">
+                  <h3>Databases</h3>
+                  <ul>
+                    <li><button type="button">MongoDB</button></li>
+                    <li><button type="button">Oracle SQL</button></li>
+                    <li><button type="button">PostgreSQL</button></li>
+                  </ul>
+                </div>
+                <div class="skills">
+                  <h3>Identity and access</h3>
+                  <ul>
+                    <li><button type="button">SailPoint</button></li>
+                    <li><button type="button">Active Directory</button></li>
+                    <li><button type="button">Entra ID</button></li>
+                  </ul>
+                </div>
+                <div class="skills">
+                  <h3>Tools</h3>
+                  <ul>
+                    <li><button type="button">Postman</button></li>
+                    <li><button type="button">MongoDB Atlas</button></li>
+                    <li><button type="button">SQL Developer</button></li>
+                    <li><button type="button">Figma</button></li>
+                    <li><button type="button">VS Code</button></li>
+                    <li><button type="button">PuTTY</button></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <svg class="orn r" viewBox="0 0 120 120" aria-hidden="true">
+              <path
+                d="M15 15h.1M45 15h.1M75 15h.1M105 15h.1M15 45h.1M45 45h.1M105 45h.1M15 75h.1M45 75h.1M75 75h.1M105 75h.1"
+                stroke-width="6"
+              />
+              <circle class="o" cx="75" cy="45" r="6" />
+            </svg>
+          </div>
+        </section>
+
+        <section id="work">
+          <div class="lead screen">
+            <h2 id="tryline">
+              <button id="try" type="button">
+                Try<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 4l28 13-12 4-5 12z" /></svg>
+              </button>
+              <i>the</i> <i>work,</i> <span><i>don’t</i> <i>just</i> <i class="cut">read</i> <i>about</i> <i>it</i></span>
+            </h2>
+            <p>
+              Three backend and form problems I’ve worked on, cut down to demos you can poke. They run in your browser with
+              made-up data.
+            </p>
+            <svg class="orn" viewBox="0 0 120 120" aria-hidden="true">
+              <path d="M8 30q50-30 60 14T40 76t20-24q34-10 46 46M94 90l12 10 8-14" />
+              <circle class="o" cx="8" cy="30" r="6" />
+            </svg>
+          </div>
+
+          <div class="proj screen" id="demo-limit">
+            <div>
+              <h3>Rate limiting that scales past one server</h3>
+              <p>
+                Limits follow the user, not the IP address, and change with their role. I start on a Redis-backed store when
+                growth is likely, and keep the limiter config separate so the store can be swapped.
+              </p>
+              <p class="uses">Express, express-rate-limit, Redis, ioredis</p>
+            </div>
+            <div class="demo ink">
+              <div class="seg" id="roles" role="group" aria-label="User role"></div>
+              <div class="track" id="track" aria-hidden="true">
+                <span class="node l">Client</span><span class="gate" id="gate"></span><span class="node r">API</span>
+              </div>
+              <div class="cells" id="cells"></div>
+              <p class="stat" aria-live="polite"><b id="res"></b><span id="left"></span></p>
+              <div class="go">
+                <button class="btn" id="one">Send a request</button><button class="btn alt" id="ten">Send 10 at once</button>
+              </div>
+            </div>
+            <svg class="orn r" viewBox="0 0 120 120" aria-hidden="true">
+              <path d="M10 60h36M74 60h36" stroke-dasharray="1 9" />
+              <path d="M60 25v70" />
+              <circle class="o" cx="92" cy="60" r="6" />
+            </svg>
+          </div>
+
+          <div class="proj screen" id="demo-errors">
+            <div>
+              <h3>MongoDB errors a client can act on</h3>
+              <p>
+                One middleware factory runs 18 classifiers over Mongoose errors, driver errors and raw error codes. Whatever
+                breaks, the API answers with the right status and a message that says what to fix.
+              </p>
+              <p class="uses">Node.js, Express, Mongoose</p>
+            </div>
+            <div class="demo ink">
+              <div class="seg" id="errs" role="group" aria-label="Error to throw"></div>
+              <div class="track" id="errtrack" aria-hidden="true">
+                <span class="node l">MongoDB</span><span class="gate" id="errgate"></span><span class="node r">Client</span>
+              </div>
+              <div class="cells" id="errcells"><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="stat"><b id="errres"></b><span id="errleft"></span></p>
+              <div class="flow" aria-live="polite">
+                <div>
+                  <p>What MongoDB throws</p>
+                  <pre id="raw"></pre>
+                </div>
+                <div>
+                  <p>What the client gets</p>
+                  <b id="code"></b>
+                  <pre id="json"></pre>
+                </div>
+              </div>
+              <div class="go">
+                <button class="btn" id="again">Throw this error</button
+                ><button class="btn alt" id="another">Try the next one</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="proj screen" id="demo-forms">
+            <div>
+              <h3>Forms described in JSON</h3>
+              <p>
+                Hand it a schema and it renders the form, with custom validation, across more than 20 field types. Switch fields
+                on and off and watch the schema and the form change together.
+              </p>
+              <p class="uses">React, TypeScript</p>
+            </div>
+            <div class="demo pale">
+              <div class="seg" id="types" role="group" aria-label="Fields in the form"></div>
+              <div class="build">
+                <pre id="schema" tabindex="0" aria-label="Form schema"></pre>
+                <form id="form" novalidate></form>
+              </div>
+            </div>
+            <svg class="orn" viewBox="0 0 120 120" aria-hidden="true">
+              <path d="M10 20h20v20H10zM46 30h60M10 55h20v20H10zM46 65h40M10 90h20v20H10zM46 100h52" />
+              <circle class="o" cx="20" cy="65" r="5" />
+            </svg>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer id="contact" class="screen">
+      <div class="wrap">
+        <div class="in">
+          <div>
+            <h2>Have something that needs building?</h2>
+            <a class="mail" id="mail" href="mailto:akhilthomasofficial@gmail.com">akhilthomasofficial@gmail.com</a>
+          </div>
+          <button class="btn" id="copy">Copy email</button>
+        </div>
+        <div class="foot">
+          <span data-name>Akhil Thomas</span>
+          <div id="links"></div>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
