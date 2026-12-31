@@ -7,7 +7,6 @@ const ME = {
     { label: 'GitHub', url: 'https://github.com/akhilthomas-git' },
     { label: 'LinkedIn', url: 'https://linkedin.com/in/akhil-thomas-2029061b3' },
   ],
-  joinedTCS: '2020-12', // year and month you joined; every year count on the page comes from this
 };
 
 /* Stack cards: name ("-" marks where a long name may break), caption, colour */
@@ -183,15 +182,9 @@ const defs = {
     $('face').replaceChildren(i);
   }
 
-  /* Years at TCS, counted from the joining month */
-  const [jy, jm] = ME.joinedTCS.split('-').map(Number),
-    today = new Date();
-  const years = Math.floor(((today.getFullYear() - jy) * 12 + today.getMonth() + 1 - jm) / 12);
-  document.querySelectorAll('[data-years]').forEach((e) => (e.textContent = years + '+'));
-
   /* Experience bars: drawn to scale up to today, growing in when first seen */
+  const today = new Date();
   $('time-line').style.setProperty('--now', today.getFullYear() + today.getMonth() / 12);
-  $('time-line').style.setProperty('--join', jy + (jm - 1) / 12);
   if (!calm) {
     const look = new IntersectionObserver(
       ([x]) => {

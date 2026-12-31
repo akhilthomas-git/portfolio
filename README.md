@@ -37,7 +37,8 @@ Open `index.html` in a browser. There is nothing to install.
 
 | To change | Edit |
 | --- | --- |
-| Name, email, links, joining month | `ME` at the top of `script.js` |
+| Name, email, links | `ME` at the top of `script.js` |
+| Years of experience | "6+" in `index.html` (both page descriptions, the headline and the experience card) |
 | Stack cards | `stack` in `script.js` |
 | Main green | `--hot` (blocks and accents) and `--hotink` (text) at the top of `styles.css` |
 | Words in the opening animation | `words` in `index.html` |
