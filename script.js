@@ -1,7 +1,7 @@
 /* ---------- Your details: edit these ---------- */
 const ME = {
   name: 'Akhil Thomas',
-  email: 'akhilthomasofficial@gmail.com',
+  email: 'akhilthomasinfo@gmail.com',
   photo: '', // path to a photo, or leave empty for the drawn face
   links: [
     { label: 'GitHub', url: 'https://github.com/akhilthomasofficial' },
@@ -42,77 +42,33 @@ const art = [
   '<g class="spin"><circle cx="30" cy="30" r="19" stroke-dasharray="2 7"/><circle cx="30" cy="11" r="7" fill="#fff"/><circle cx="13.5" cy="39.5" r="7" fill="#000"/><circle cx="46.5" cy="39.5" r="7" fill="#fff"/></g>',
 ];
 
-/* Skills panel: the joke each skill tells. The names must match the buttons in index.html */
-const jokes = {
-  JavaScript: '0.1 + 0.2 is 0.30000000000000004. Yes, really.',
-  TypeScript: 'JavaScript that reads your mind, then corrects it.',
-  SQL: 'A query walks up to two tables and asks, “May I join you?”',
-  HTML: 'The skeleton in every website’s closet.',
-  CSS: 'Centred a div. Took the afternoon off.',
-  Java: 'new JokeFactoryBuilder().build().tell();',
-  'C++': 'Like C, with more ways to be surprised.',
-  C: 'Segmentation fault. Just kidding.',
-  MongoDB: 'All documents, no paperwork.',
-  'Oracle SQL': 'SELECT wisdom FROM dual;',
-  PostgreSQL: 'Easy to query, hard to pronounce.',
-  Postman: 'Delivers every GET, come rain or 503.',
-  'MongoDB Atlas': 'Holds up the cloud instead of the sky.',
-  'SQL Developer': 'Did you commit? Are you sure you committed?',
-  Figma: 'Every rectangle dreams of being a component.',
-  'VS Code': 'One more extension and it will be perfect.',
-  PuTTY: 'A small black window into a server far away.',
-  SailPoint: 'Knows who has access, and asks why.',
-  'Active Directory': 'Everyone belongs to a group. Some belong to forty.',
-  'Entra ID': 'Used to be Azure AD. Passed its own identity check.',
-  'LangGraph.js': 'Going round in circles, on purpose.',
-  'AI agents': 'Give them a goal and a very clear stop button.',
-  'LLM APIs': 'Always confident. Sometimes correct.',
-  RAG: 'An open-book exam for language models.',
-  'Prompt engineering': 'Saying please, with structure.',
-};
-/* Simplified drawings of each tool's logo; SQL, SQL Developer and PuTTY get a plain symbol */
-const leaf = '<path d="M16 2q9 9 7 17-1.5 6-7 9-5.5-3-7-9Q7 11 16 2z" fill="#13aa52"/><path d="M16 12v18" stroke="#c5f0d3"/>';
-const icons = {
-  JavaScript:
-    '<rect x="2" y="2" width="28" height="28" rx="3" fill="#f7df1e"/><path d="M14 14v9q0 3-3 3t-3-2M25 16q-1-2-3.5-2T18 16.5q0 2 3.5 3t3.5 3q0 3-3.5 3t-4-2" stroke="#000"/>',
-  TypeScript:
-    '<rect x="2" y="2" width="28" height="28" rx="3" fill="#3178c6"/><path d="M6.5 14.5h8.5M10.8 14.5V26M25 16q-1-2-3.5-2T18 16.5q0 2 3.5 3t3.5 3q0 3-3.5 3t-4-2" stroke="#fff"/>',
-  SQL: '<path d="M3 5h26v7H3z" fill="#9fdcf2"/><path d="M3 5h26v22H3zM3 12h26M3 19.5h26M12 12v15" stroke="#9fdcf2"/>',
-  HTML: '<path d="M4 2h24l-2.2 24L16 30l-9.8-4z" fill="#e44d26"/><path d="M21.5 9h-11l.5 6h10l-.6 7-4.4 1.6-4.5-1.6-.2-2" stroke="#fff"/>',
-  CSS: '<path d="M4 2h24l-2.2 24L16 30l-9.8-4z" fill="#2965f1"/><path d="M10.5 9h11l-.5 6h-9M21 15l-.6 7-4.4 1.6-4.5-1.6-.2-2" stroke="#fff"/>',
-  Java: '<path d="M17 2q-6 4-2 7t-1 6" stroke="#f89820"/><path d="M8 18h14v4q0 4-5 4h-4q-5 0-5-4zM22 19q5-1 4 2t-5 3M6 30h19" stroke="#6fa8dc"/>',
-  'C++':
-    '<path d="M16 1l13 7.5v15L16 31 3 23.5v-15z" fill="#00599c"/><path d="M14.5 12.5a5 5 0 1 0 0 7M17 16h4M19 14v4M23 16h4M25 14v4" stroke="#fff" stroke-width="2"/>',
-  C: '<path d="M16 1l13 7.5v15L16 31 3 23.5v-15z" fill="#5c8dbc"/><path d="M20.5 12a6 6 0 1 0 0 8" stroke="#fff" stroke-width="3.2"/>',
-  MongoDB: leaf,
-  'Oracle SQL': '<rect x="3" y="8" width="26" height="16" rx="8" stroke="#f8362b" stroke-width="4.5"/>',
-  PostgreSQL:
-    '<path d="M9 7q7-6 14 0 5 5 1 13-2 1-3 0v5q0 4-4 4t-4-4v-5q-8 1-8-7 0-4 4-6z" fill="#336791" stroke="#fff" stroke-width="1.8"/><path d="M13 7q-3 6 0 13" stroke="#fff" stroke-width="1.8"/><circle cx="20" cy="12" r="1.6" fill="#fff"/>',
-  Postman: '<circle cx="16" cy="16" r="14" fill="#ff6c37"/><path d="M9 23l2-5 9-9 3 3-9 9z" fill="#fff"/>',
-  'MongoDB Atlas':
-    '<path d="M9 27a6.5 6.5 0 0 1-1-13 9 9 0 0 1 17-1 7 7 0 0 1-1 14z" stroke="#13aa52"/><g transform="translate(8 10) scale(.5)">' +
-    leaf +
-    '</g>',
-  'SQL Developer':
-    '<path d="M5 7v17q0 5 11 5t11-5V7" stroke="#ffb38a"/><ellipse cx="16" cy="7" rx="11" ry="4" fill="#ffb38a" stroke="#ffb38a"/><path d="M13 15l7 4.5-7 4.5z" fill="#17c97b"/>',
-  Figma:
-    '<path d="M16 3h-5a4.3 4.3 0 0 0 0 8.7h5z" fill="#f24e1e"/><path d="M16 3h5a4.3 4.3 0 0 1 0 8.7h-5z" fill="#ff7262"/><path d="M16 11.7h-5a4.3 4.3 0 0 0 0 8.6h5z" fill="#a259ff"/><circle cx="20.5" cy="16" r="4.3" fill="#1abcfe"/><path d="M16 20.3h-5a4.3 4.3 0 1 0 5 4.3z" fill="#0acf83"/>',
-  'VS Code': '<path d="M23 2l6 3v22l-6 3-12-12-5 4-3-2v-8l3-2 5 4zM23 10l-8 6 8 6z" fill="#23a8f2" fill-rule="evenodd"/>',
-  SailPoint:
-    '<path d="M17 3v20h11Q27 11 17 3z" fill="#3f8cff"/><path d="M13 9v14H4q1-8 9-14z" fill="#9fdcf2"/><path d="M4 28q6-3 12 0t12 0" stroke="#9fdcf2"/>',
-  'Active Directory':
-    '<path d="M16 11v5M7 22v-6h18v6" stroke="#9fdcf2"/><rect x="11" y="3" width="10" height="8" rx="2" fill="#2f8fe8"/><rect x="2" y="21" width="10" height="8" rx="2" fill="#2f8fe8"/><rect x="20" y="21" width="10" height="8" rx="2" fill="#2f8fe8"/>',
-  'Entra ID':
-    '<path d="M16 2l13 16-13 11z" fill="#2f8fe8"/><path d="M16 2L3 18l13 11z" fill="#50d5f0"/><path d="M16 14l7 6-7 5-7-5z" fill="#fff"/>',
-  'LangGraph.js':
-    '<path d="M8 9l16 3M8 9l5 15M24 12L13 24" stroke="#f7b3d6"/><circle cx="8" cy="9" r="4.5" fill="#17c97b"/><circle cx="24" cy="12" r="4.5" fill="#f7b3d6"/><circle cx="13" cy="24" r="4.5" fill="#ffdc4a"/>',
-  'AI agents':
-    '<path d="M16 9V4M2 16v5M30 16v5" stroke="#c9a7f5"/><rect x="5" y="9" width="22" height="18" rx="4" fill="#c9a7f5"/><circle cx="16" cy="4" r="2" fill="#ff6b12"/><path d="M12 16v1M20 16v1M12 22h8" stroke="#000"/>',
-  'LLM APIs': '<path d="M3 5h26v18H15l-7 6v-6H3z" fill="#17c97b"/><path d="M12 10l-4 4 4 4M20 10l4 4-4 4" stroke="#000"/>',
-  RAG: '<path d="M5 3h15v22H5z" fill="#ffdc4a"/><path d="M9 9h7M9 14h4" stroke="#000"/><circle cx="20" cy="19" r="6" fill="#1f1f1f" stroke="#fff"/><path d="M25 24l4 5" stroke="#fff"/>',
-  'Prompt engineering':
-    '<path d="M4 8l8 8-8 8M15 25h9" stroke="#ff8136"/><path d="M24 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffdc4a"/>',
-  PuTTY: '<path d="M3 4h26v19H3zM10 29h12M16 23v6" stroke="#c4bfbb"/><path d="M18 7l-6 7h4l-2 6 7-8h-5z" fill="#ffdc4a"/>',
+/* Skills panel: what each skill is for. The names must match the buttons in index.html */
+const notes = {
+  JavaScript: 'One language for both sides: React in front, Node.js behind.',
+  TypeScript: 'Catches mistakes while I type, before users find them.',
+  SQL: 'Where my Excel data platform loads its cleaned-up data.',
+  HTML: 'Good structure makes a page readable for everyone.',
+  CSS: 'Layouts that hold up from a phone to a wide desktop.',
+  Java: 'Object-oriented thinking that carries into every language.',
+  'C++': 'Teaches what performance and abstraction really cost.',
+  C: 'Shows what memory is doing underneath everything else.',
+  MongoDB: 'Tuned queries and indexes made data retrieval 35% faster.',
+  'Oracle SQL': 'For business data that has to stay consistent.',
+  PostgreSQL: 'Relational rules, with room for JSON when data varies.',
+  Postman: 'Checks an API’s answers before any interface depends on them.',
+  'MongoDB Atlas': 'Managed MongoDB, with backups and monitoring built in.',
+  'SQL Developer': 'For writing and checking queries against Oracle.',
+  Figma: 'Turns a design into components before any code is written.',
+  'VS Code': 'Writing, debugging and version control in one window.',
+  PuTTY: 'Secure access to a remote server when something needs a look.',
+  SailPoint: 'Shows who has access to what, and whether they still should.',
+  'Active Directory': 'Users and groups in one place, so access follows the role.',
+  'Entra ID': 'One secure sign-in across cloud apps.',
+  'LangGraph.js': 'What I’m using to explore AI agents on Node.js.',
+  'AI agents': 'Software that plans its steps and uses tools, within limits.',
+  'LLM APIs': 'Adds language understanding to an app, with checks on the output.',
+  RAG: 'Grounds a model’s answers in your own documents.',
+  'Prompt engineering': 'Clear instructions and examples, for more reliable answers.',
 };
 
 /* Clock captions: each one shows until the given hour */
@@ -207,7 +163,12 @@ const defs = {
 
   /* Details */
   document.querySelectorAll('[data-name]').forEach((e) => (e.textContent = ME.name));
-  $('mail').textContent = ME.email;
+  {
+    const [user, host] = ME.email.split('@'),
+      part = (c, t) => Object.assign(document.createElement('span'), { className: c, textContent: t });
+    $('mailtext').replaceChildren(part('user', user), part('at', '@'), part('host', host));
+    $('mail').ariaLabel = 'Email ' + ME.email;
+  }
   $('mail').href = 'mailto:' + ME.email;
   for (const l of ME.links) {
     const a = document.createElement('a');
@@ -221,16 +182,6 @@ const defs = {
     i.alt = ME.name;
     $('face').replaceChildren(i);
   }
-  $('copy').onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(ME.email);
-      $('copy').textContent = 'Copied';
-    } catch {
-      getSelection().selectAllChildren($('mail'));
-      $('copy').textContent = 'Selected, now copy it';
-    }
-    setTimeout(() => ($('copy').textContent = 'Copy email'), 2000);
-  };
 
   /* Years at TCS, counted from the joining month */
   const [jy, jm] = ME.joinedTCS.split('-').map(Number),
@@ -323,7 +274,7 @@ const defs = {
     };
     $('try').onclick = () => {
       if (!calm) cheer();
-      setTimeout(() => $('roles').closest('.proj').scrollIntoView({ block: 'start' }), calm ? 0 : 900);
+      setTimeout(() => $('demos').scrollIntoView({ block: 'start' }), calm ? 0 : 900);
     };
     if (!calm) {
       words.forEach((w) =>
@@ -344,67 +295,24 @@ const defs = {
     }
   }
 
-  /* Skills: the light drifts slowly while the panel is in view, and glides to the pointer when there is one */
-  if (!calm) {
-    const kit = $('kit'),
-      lit = $('lit');
-    let x = 0.3,
-      y = 0.25,
-      aim = null,
-      frame = 0;
-    const glow = (t) => {
-      const b = lit.getBoundingClientRect(),
-        s = t / 1000;
-      const tx = aim ? (aim.x - b.x) / b.width : 0.5 + 0.42 * Math.sin(s * 0.45),
-        ty = aim ? (aim.y - b.y) / b.height : 0.5 + 0.36 * Math.sin(s * 0.31 + 4);
-      const k = aim ? 0.12 : 0.025;
-      x += (tx - x) * k;
-      y += (ty - y) * k;
-      lit.style.setProperty('--x', x * 100 + '%');
-      lit.style.setProperty('--y', y * 100 + '%');
-      frame = requestAnimationFrame(glow);
-    };
-    kit.addEventListener('pointermove', (e) => {
-      aim = { x: e.clientX, y: e.clientY };
-    });
-    ['pointerleave', 'pointercancel'].forEach((n) =>
-      kit.addEventListener(n, () => {
-        aim = null;
-      }),
-    );
-    new IntersectionObserver(([v]) => {
-      cancelAnimationFrame(frame);
-      if (v.isIntersecting) frame = requestAnimationFrame(glow);
-    }).observe(kit);
-  }
-
-  /* Skill words: point at one for its joke, press it for a shower of code crumbs, or let "Surprise me" choose */
+  /* Skill words: point at one to see what it is for, or press it for a shower of code crumbs */
   {
     const kit = $('kit'),
       words = [...kit.querySelectorAll('.skills button')],
       paint = ['#ff6b12', '#ffdc4a', '#17c97b', '#9fdcf2', '#c9a7f5', '#f7b3d6'];
-    words.forEach((w) =>
-      w.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 32 32" aria-hidden="true">${icons[w.textContent] || ''}</svg>`),
-    );
-    let on = null,
-      reel = 0;
+    let on = null;
     const speak = (w) => {
       kit.style.setProperty('--q', w.style.getPropertyValue('--c'));
-      $('qicon').replaceChildren(w.querySelector('svg').cloneNode(true));
       $('qname').textContent = w.textContent;
-      $('qjoke').replaceChildren(
-        ...(jokes[w.textContent] || '').split(' ').flatMap((t, i) => {
+      $('qnote').replaceChildren(
+        ...(notes[w.textContent] || '').split(' ').flatMap((t, i) => {
           const s = document.createElement('span');
           s.textContent = t;
           return i ? [' ', s] : [s];
         }),
       );
       if (calm) return;
-      $('qicon').firstChild.animate([{ transform: 'scale(.4) rotate(-25deg)' }, { transform: 'none' }], {
-        duration: 450,
-        easing: 'cubic-bezier(.3,1.7,.5,1)',
-      });
-      [...$('qjoke').children].forEach((s, i) =>
+      [...$('qnote').children].forEach((s, i) =>
         s.animate(
           [
             { transform: 'translateY(12px)', opacity: 0 },
@@ -472,29 +380,13 @@ const defs = {
     };
     words.forEach((w) => {
       w.addEventListener('pointerenter', (e) => {
-        if (e.pointerType === 'mouse' && !reel) show(w);
+        if (e.pointerType === 'mouse') show(w);
       });
       w.addEventListener('click', () => {
-        clearInterval(reel);
-        reel = 0;
         show(w);
         burst(w);
       });
     });
-    $('lucky').onclick = () => {
-      clearInterval(reel);
-      const others = words.filter((w) => w !== on),
-        goal = others[Math.floor(Math.random() * others.length)];
-      if (calm) return show(goal);
-      let n = 0;
-      reel = setInterval(() => {
-        if (n++ < 9) return show(words[Math.floor(Math.random() * words.length)]);
-        clearInterval(reel);
-        reel = 0;
-        show(goal);
-        burst(goal);
-      }, 90);
-    };
   }
 
   /* The face watches the pointer */
@@ -607,7 +499,7 @@ const defs = {
     addEventListener('resize', follow);
     follow();
     buttons.forEach((b, i) => (b.onclick = () => go(i)));
-    if (calm) return;
+    if (calm || !ms) return; // no time given: it only moves when asked
     ['pointerdown', 'touchmove', 'wheel', 'keydown'].forEach((n) =>
       card.addEventListener(
         n,
@@ -715,6 +607,26 @@ const defs = {
     .join('');
   $('pane').innerHTML = steps.map((s) => `<li><h3>${s[1]}</h3><p>${s[2]}</p></li>`).join('');
   carousel($('pane'), $('steps'), 6000);
+
+  /* Demo carousel: never moves by itself. On phones its height follows the demo in view, so short ones leave no gap */
+  {
+    const reel = $('reel'),
+      slides = [...reel.children],
+      narrow = matchMedia('(max-width:860px)');
+    carousel(reel, $('demotabs'), 0);
+    const fit = () => {
+      const i = Math.min(
+        slides.length - 1,
+        Math.max(0, Math.round(reel.scrollLeft / (slides[1].offsetLeft - slides[0].offsetLeft || 1))),
+      );
+      const h = narrow.matches ? slides[i].offsetHeight + 'px' : '';
+      if (reel.style.height !== h) reel.style.height = h;
+    };
+    reel.addEventListener('scroll', fit, { passive: true });
+    narrow.addEventListener('change', fit);
+    const sized = new ResizeObserver(() => requestAnimationFrame(fit));
+    slides.forEach((s) => sized.observe(s));
+  }
 
   /* Rate limiter: sliding window of 10 seconds per role */
   const hits = Object.fromEntries(Object.keys(roles).map((r) => [r, []]));
@@ -923,4 +835,466 @@ const defs = {
     $('msg').textContent = bad ? `${bad} field${bad > 1 ? 's' : ''} to fix.` : 'Valid. Every field passes.';
   };
   draw();
+}
+
+/* ---------- Playful layer: hopping words, bursts and wobbles ---------- */
+{
+  const $ = (id) => document.getElementById(id),
+    all = (s) => [...document.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const paint = ['#ff6b12', '#ffdc4a', '#17c97b', '#9fdcf2', '#c9a7f5', '#f7b3d6'];
+  const make = (tag, props = {}, to) => {
+    const e = Object.assign(document.createElement(tag), props);
+    to?.append(e);
+    return e;
+  };
+  const hop = (el, delay = 0, high = 14) => {
+    if (!calm)
+      el.animate(
+        [
+          { transform: 'none' },
+          { transform: `translateY(-${high}px) rotate(-5deg)`, offset: 0.35 },
+          { transform: 'translateY(3px) rotate(2deg)', offset: 0.7 },
+          { transform: 'none' },
+        ],
+        { duration: 540, delay, easing: 'ease-in-out' },
+      );
+  };
+  const shake = (el) => {
+    if (!calm)
+      el.animate(
+        [
+          { transform: 'none' },
+          { transform: 'translateX(-7px)' },
+          { transform: 'translateX(7px)' },
+          { transform: 'translateX(-4px)' },
+          { transform: 'none' },
+        ],
+        { duration: 320 },
+      );
+  };
+  const squish = (el, delay = 0) => {
+    if (!calm)
+      el.animate([{ scale: '1' }, { scale: '1.16 .84' }, { scale: '.94 1.08' }, { scale: '1' }], { duration: 380, delay });
+  };
+
+  /* Bursts fly in their own layer over the page, so they never stretch it */
+  const layer = make('div', { id: 'sky', ariaHidden: 'true' }, document.body);
+  const burst = (el, signs = ['{', '}', ';', '<', '>', '*'], count = 14) => {
+    if (calm) return;
+    const b = el.getBoundingClientRect();
+    for (let i = 0; i < count; i++) {
+      const s = make('span', { className: 'bit', textContent: signs[i % signs.length] }, layer),
+        x = b.x + Math.random() * b.width,
+        y = b.y + b.height / 2,
+        dx = (Math.random() - 0.5) * 300,
+        up = 70 + Math.random() * 130;
+      s.style.color = paint[i % paint.length];
+      s.animate(
+        [
+          { transform: `translate(${x}px,${y}px)`, easing: 'ease-out' },
+          { transform: `translate(${x + dx * 0.6}px,${y - up}px) rotate(${dx}deg)`, offset: 0.4, easing: 'ease-in' },
+          { transform: `translate(${x + dx}px,${y + 190}px) rotate(${dx * 3}deg)`, opacity: 0 },
+        ],
+        { duration: 1000 + Math.random() * 600, fill: 'both' },
+      ).onfinish = () => s.remove();
+    }
+  };
+
+  /* A small tile rolls along the top edge as you scroll */
+  {
+    const run = make('div', { id: 'run', ariaHidden: 'true', innerHTML: '<i></i><b></b>' }, document.body),
+      [bar, tile] = run.children;
+    let due = 0;
+    const roll = () => {
+      due = 0;
+      const max = document.documentElement.scrollHeight - innerHeight,
+        p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0,
+        x = p * (document.documentElement.clientWidth - 20);
+      bar.style.transform = `scaleX(${p})`;
+      tile.style.transform = `translateX(${x}px) rotate(${calm ? 0 : x * 3}deg)`;
+    };
+    const ask = () => {
+      due ||= requestAnimationFrame(roll);
+    };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    roll();
+  }
+
+  /* The face spins and bursts; the name changes colour */
+  $('face').addEventListener('click', () => {
+    if (!calm)
+      $('face').animate(
+        [
+          { rotate: '0deg', scale: '1' },
+          { rotate: '200deg', scale: '1.25' },
+          { rotate: '360deg', scale: '1' },
+        ],
+        { duration: 700, easing: 'cubic-bezier(.3,1.3,.5,1)' },
+      );
+    burst($('face'));
+  });
+  {
+    const me = document.querySelector('.me');
+    let n = 1;
+    me.addEventListener('click', () => {
+      me.style.background = paint[++n % paint.length];
+      hop(me);
+    });
+  }
+
+  /* The job label: drag and throw it, or tap to toss it. It falls, bounces inside the first screen, then springs back to its place */
+  {
+    const pill = document.querySelector('.hero .now'),
+      hero = pill.closest('.hero');
+    let x = 0,
+      y = 0,
+      a = 0,
+      vx = 0,
+      vy = 0,
+      va = 0,
+      mode = '',
+      grab = null,
+      last = 0,
+      still = 0,
+      frame = 0;
+    const place = () => {
+      pill.style.translate = `${x}px ${y}px`;
+      pill.style.rotate = `${a}deg`;
+    };
+    const rest = () => {
+      x = y = a = vx = vy = va = 0;
+      mode = '';
+      pill.style.translate = pill.style.rotate = '';
+    };
+    const box = () => {
+      const l = -hero.getBoundingClientRect().left - pill.offsetLeft + 12,
+        t = -pill.offsetTop + 12;
+      return {
+        l,
+        t,
+        r: l + document.documentElement.clientWidth - pill.offsetWidth - 24,
+        b: t + hero.offsetHeight - pill.offsetHeight - 24,
+      };
+    };
+    const step = (now) => {
+      const dt = Math.min(0.03, Math.max(0, (now - last) / 1000)),
+        upright = Math.round(a / 360) * 360;
+      last = now;
+      if (mode === 'home') {
+        vx += (-x * 90 - vx * 11) * dt;
+        vy += (-y * 90 - vy * 11) * dt;
+        x += vx * dt;
+        y += vy * dt;
+        a += (upright - a) * Math.min(1, dt * 10);
+        if (Math.hypot(x, y) < 0.5 && Math.hypot(vx, vy) < 8) return rest();
+      } else {
+        const b = box();
+        vy += 2200 * dt;
+        x += vx * dt;
+        y += vy * dt;
+        a += va * dt;
+        const hit = (v) => {
+          if (Math.abs(v) > 260) squish(pill);
+        };
+        if (x < b.l || x > b.r) {
+          x = x < b.l ? b.l : b.r;
+          hit(vx);
+          vx *= -0.7;
+          va *= -0.7;
+        }
+        if (y < b.t) {
+          y = b.t;
+          hit(vy);
+          vy = Math.abs(vy) * 0.6;
+        }
+        if (y > b.b) {
+          y = b.b;
+          hit(vy);
+          vy = vy > 130 ? -vy * 0.58 : 0;
+          vx *= vy ? 0.85 : 0.95;
+          va *= 0.6;
+        }
+        if (y > b.b - 2) a += (upright - a) * Math.min(1, dt * 12);
+        still = y > b.b - 2 && Math.abs(vx) < 25 && Math.abs(vy) < 60 ? still + dt : 0;
+        if (still > 1.2) {
+          mode = 'home';
+          vx = vy = va = 0;
+        }
+      }
+      place();
+      frame = requestAnimationFrame(step);
+    };
+    const go = () => {
+      mode = 'loose';
+      still = 0;
+      last = performance.now();
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(step);
+    };
+    pill.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      cancelAnimationFrame(frame);
+      pill.setPointerCapture(e.pointerId);
+      pill.classList.add('held');
+      grab = {
+        dx: e.clientX - x,
+        dy: e.clientY - y,
+        sx: e.clientX,
+        sy: e.clientY,
+        px: e.clientX,
+        py: e.clientY,
+        t: performance.now(),
+        moved: false,
+      };
+      vx = vy = 0;
+    });
+    pill.addEventListener('pointermove', (e) => {
+      if (!grab) return;
+      if (!grab.moved && Math.hypot(e.clientX - grab.sx, e.clientY - grab.sy) < 5) return;
+      const now = performance.now(),
+        dt = Math.max(8, now - grab.t) / 1000,
+        b = box();
+      grab.moved = true;
+      vx = vx * 0.5 + ((e.clientX - grab.px) / dt) * 0.5;
+      vy = vy * 0.5 + ((e.clientY - grab.py) / dt) * 0.5;
+      grab.px = e.clientX;
+      grab.py = e.clientY;
+      grab.t = now;
+      x = Math.min(b.r, Math.max(b.l, e.clientX - grab.dx));
+      y = Math.min(b.b, Math.max(b.t, e.clientY - grab.dy));
+      if (!calm) a += (Math.round(a / 360) * 360 + Math.max(-16, Math.min(16, vx / 60)) - a) * 0.2;
+      place();
+    });
+    const drop = (e) => {
+      if (!grab) return;
+      const { moved, t } = grab;
+      grab = null;
+      pill.classList.remove('held');
+      if (calm) return rest();
+      if (e.type === 'pointercancel') vx = vy = va = 0;
+      else if (!moved) {
+        vx = (Math.random() - 0.5) * 700;
+        vy = -950;
+        va = vx < 0 ? -380 : 380;
+      } else {
+        if (performance.now() - t > 90) vx = vy = 0;
+        const cap = (v) => Math.max(-2600, Math.min(2600, v));
+        vx = cap(vx);
+        vy = cap(vy);
+        va = Math.max(-540, Math.min(540, vx * 0.35));
+      }
+      if (e.type === 'pointercancel' && !moved && !x && !y) return rest();
+      go();
+    };
+    pill.addEventListener('pointerup', drop);
+    pill.addEventListener('pointercancel', drop);
+    addEventListener('resize', () => {
+      if (!grab) {
+        cancelAnimationFrame(frame);
+        rest();
+      }
+    });
+    hop(pill, 2300);
+  }
+
+  /* Headline letters hop under the mouse, and once in a wave when the page opens */
+  {
+    const line = document.querySelectorAll('h1>span')[1],
+      text = line.lastChild,
+      group = make('span'),
+      letters = [];
+    make('span', { className: 'said', textContent: text.textContent.trim() }, group);
+    const show = make('span', { ariaHidden: 'true' }, group);
+    text.textContent
+      .trim()
+      .split(' ')
+      .forEach((w, i) => {
+        if (i) show.append(' ');
+        const word = make('span', { className: 'hopper' }, show);
+        for (const c of w) letters.push(make('span', { className: 'hopper', textContent: c }, word));
+      });
+    text.replaceWith(' ', group);
+    letters.forEach((l, i) => {
+      hop(l, 1300 + i * 45);
+      l.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse' && !l.getAnimations().length) hop(l, 0, 18);
+      });
+    });
+  }
+
+  /* Big headings: each word hops, and one gets a coloured block */
+  const blocks = { changed: '#c9a7f5', results: '#17c97b' };
+  const watch = (el, fn, threshold = 0.5) =>
+    new IntersectionObserver(
+      ([x], o) => {
+        if (x.isIntersecting) {
+          o.disconnect();
+          fn();
+        }
+      },
+      { threshold },
+    ).observe(el);
+  all('#results .lead h2,#results .screen>h2,.kit-top h2,#contact h2').forEach((h) => {
+    const words = [];
+    [...h.childNodes].forEach((n) => {
+      if (n.nodeType !== 3) {
+        words.push(n);
+        return;
+      }
+      n.replaceWith(
+        ...n.textContent
+          .split(/(\s+)/)
+          .filter(Boolean)
+          .map((t) => {
+            if (!t.trim()) return ' ';
+            const w = make('span', { className: 'hopper', textContent: t });
+            if (blocks[t]) {
+              w.classList.add('blk');
+              w.style.setProperty('--k', blocks[t]);
+            }
+            words.push(w);
+            return w;
+          }),
+      );
+    });
+    words.forEach((w) =>
+      w.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse' && !w.getAnimations().some((a) => !(a instanceof CSSTransition))) hop(w);
+      }),
+    );
+    watch(h, () => {
+      h.classList.add('seen');
+      words.forEach((w, i) => hop(w, i * 70));
+    });
+  });
+
+  /* Project names get a coloured line drawn under them on hover */
+  all('.jobs li').forEach((li, i) => {
+    const h = li.querySelector('h3'),
+      s = make('span', { className: 'under', textContent: h.textContent });
+    s.style.setProperty('--k', paint[(i * 2) % paint.length]);
+    h.replaceChildren(s);
+  });
+
+  /* Cards */
+  all('.ticks').forEach((t) => [...t.children].forEach((c, i) => c.style.setProperty('--i', i)));
+  all('.nums li').forEach((li) => li.addEventListener('click', () => burst(li.querySelector('b'), ['%'], 10)));
+  {
+    const list = $('time-line'),
+      card = list.closest('.card'),
+      big = card.querySelector('.since b');
+    card.addEventListener('pointerenter', (e) => {
+      if (calm || e.pointerType !== 'mouse') return;
+      list.classList.remove('play');
+      void list.offsetWidth;
+      list.classList.add('play');
+    });
+    card.addEventListener('click', () => {
+      hop(big);
+      burst(big, ['+', '1'], 8);
+    });
+  }
+  $('spin').addEventListener('click', () => squish($('spin')));
+  $('mix').addEventListener('click', () => squish($('mix')));
+
+  /* Demos: the ends squash as each dot leaves and lands, and the gate shakes when it stops something */
+  [
+    ['track', 'gate'],
+    ['errtrack', 'errgate'],
+  ].forEach(([t, g]) => {
+    const [from, to] = $(t).querySelectorAll('.node');
+    new MutationObserver((ms) => {
+      if (ms.some((m) => [...m.addedNodes].some((n) => n.className === 'dot'))) {
+        squish(from);
+        if (!$(g).classList.contains('no') || g === 'errgate') squish(to, 820);
+      }
+    }).observe($(t), { childList: true });
+    let was = false;
+    new MutationObserver(() => {
+      const no = $(g).classList.contains('no');
+      if (no && !was) shake($(g));
+      was = no;
+    }).observe($(g), { attributeFilter: ['class'] });
+  });
+  $('form').addEventListener('submit', () => {
+    const bad = all('#form .f').filter((f) => f.querySelector('em')?.textContent);
+    bad.forEach((f) => shake(f.querySelector('input,select')));
+    if (!bad.length) burst($('check'), ['✓', '{', '}'], 12);
+  });
+
+  /* The email address: its letters hop in a wave when first seen and under the mouse */
+  {
+    const letters = all('#mailtext .user,#mailtext .host').flatMap((p) => {
+      const ls = [...p.textContent].map((c) => make('span', { className: 'hopper', textContent: c }));
+      p.replaceChildren(...ls);
+      return ls;
+    });
+    letters.forEach((l) =>
+      l.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse' && !l.getAnimations().length) hop(l, 0, 12);
+      }),
+    );
+    watch($('mail'), () => letters.forEach((l, i) => hop(l, 300 + i * 35, 10)));
+  }
+
+  /* The string: it catches on the pointer, bends with it, then twangs back when let go */
+  if (!calm) {
+    const string = $('string'),
+      line = string.querySelector('path');
+    let x = 500,
+      y = 0,
+      side = 0,
+      held = false,
+      frame = 0;
+    const bend = () => line.setAttribute('d', `M0 40Q${x} ${40 + y * 2} 1000 40`);
+    const pluck = (pull, at = 500) => {
+      cancelAnimationFrame(frame);
+      x = at;
+      const t0 = performance.now();
+      const ring = (now) => {
+        const s = Math.max(0, now - t0) / 1000;
+        y = s < 1.6 ? pull * Math.cos(s * 42) * Math.exp(-s * 3.4) : 0;
+        bend();
+        if (y) frame = requestAnimationFrame(ring);
+      };
+      frame = requestAnimationFrame(ring);
+    };
+    const spot = (e) => {
+      const b = string.getBoundingClientRect();
+      return [Math.min(900, Math.max(100, ((e.clientX - b.x) / b.width) * 1000)), e.clientY - b.y - b.height / 2];
+    };
+    string.addEventListener('pointerenter', (e) => {
+      side = Math.sign(spot(e)[1]);
+    });
+    string.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const [px, py] = spot(e);
+      if (!held && side && Math.sign(py) !== side) {
+        held = true;
+        cancelAnimationFrame(frame);
+      }
+      if (held) {
+        x = px;
+        y = py;
+        bend();
+      } else side = Math.sign(py);
+    });
+    string.addEventListener('pointerleave', () => {
+      if (held) {
+        held = false;
+        pluck(y, x);
+      }
+    });
+    string.addEventListener('click', (e) => {
+      held = false;
+      side = 0;
+      pluck(28, spot(e)[0]);
+    });
+    $('mail').addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') pluck(12, 320);
+    });
+    watch(string, () => pluck(26));
+  }
 }

@@ -4,7 +4,7 @@ No build step. Open `index.html` in a browser to see the site.
 
 - `index.html`: the text and layout
 - `styles.css`: the styling, with the main colours at the top
-- `script.js`: your details, skill jokes and demo data at the top, then the page code
+- `script.js`: your details, skill notes and demo data at the top, then the page code
 - `favicon.svg`: the browser tab icon
 
 ## Publish
