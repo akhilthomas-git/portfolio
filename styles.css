@@ -2295,49 +2295,26 @@ html {
 .dotted :is(input:not([type='checkbox']), select) {
   cursor: auto !important;
 }
-/* The job label is a sticker: white edge, a slight tilt and one corner lifting off. It can be picked up and thrown around the first screen */
+/* The job label shares the page background, with a thin outline. It can be picked up and thrown around the first screen */
 .hero .now {
   position: relative;
   z-index: 5;
-  border: 3px solid #fff;
-  border-radius: 8px 8px 0 8px;
-  background: #f7b3d6;
-  color: #000;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  box-shadow:
-    0 0 0 1px #0000001a,
-    0 5px 12px #00000038;
-  rotate: -4deg;
+  border: 3px solid transparent;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: 0 0 0 1px #6b6664;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   transition: box-shadow 0.2s;
 }
-.hero .now::after {
-  content: '';
-  position: absolute;
-  right: -4px;
-  bottom: -4px;
-  width: 15px;
-  height: 15px;
-  border-radius: 5px 0 0 0;
-  background: linear-gradient(315deg, var(--bg) 49%, #d9d5d2 50%, #fff 78%);
-  box-shadow: -2px -2px 3px #0000002e;
-  transition:
-    width 0.25s var(--spring),
-    height 0.25s var(--spring);
-}
-.hero .now:hover::after,
-.hero .now.held::after {
-  width: 22px;
-  height: 22px;
-}
 .hero .now.held {
   cursor: grabbing;
   box-shadow:
-    0 0 0 1px #0000001a,
+    0 0 0 1px #6b6664,
     0 16px 30px #00000052;
 }
 /* One word in each big heading gets a coloured block, like your name */
