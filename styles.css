@@ -156,7 +156,7 @@ pre {
   }
 }
 /* Every section is one full screen, with its content centred */
-/* "Get in touch" is a text link, the same text size as the job label. Its arrow nudges once after the page opens, then runs off and comes back in on hover or keyboard focus */
+/* "Get in touch" is an underlined text link, the same text size as the job label. With a mouse, its arrow slides in on hover or keyboard focus. Touch screens can't hover, so there the arrow is always shown and nudges once after the page opens */
 .touch {
   position: relative;
   display: inline-flex;
@@ -194,19 +194,10 @@ pre {
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  animation: nudge 0.6s 2.6s ease-in-out 2;
 }
 @keyframes nudge {
   50% {
     transform: translateX(-7px);
-  }
-}
-@keyframes dash {
-  45% {
-    transform: translateX(24px);
-  }
-  46% {
-    transform: translateX(-24px);
   }
 }
 @keyframes redraw {
@@ -214,20 +205,23 @@ pre {
     background-size: 0 2px;
   }
 }
-.touch:focus-visible svg {
-  animation: dash 0.5s ease-in-out;
-}
-.touch:focus-visible span {
-  animation: redraw 0.45s ease-out;
+@media (hover: none) {
+  .touch svg {
+    animation: nudge 0.6s 2.6s ease-in-out 2;
+  }
 }
 @media (hover: hover) {
+  .touch svg {
+    translate: -24px 0;
+    transition: translate 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
   .touch:hover {
     color: var(--hotink);
   }
-  .touch:hover svg {
-    animation: dash 0.5s ease-in-out;
+  .touch:is(:hover, :focus-visible) svg {
+    translate: 0 0;
   }
-  .touch:hover span {
+  .touch:is(:hover, :focus-visible) span {
     animation: redraw 0.45s ease-out;
   }
 }
