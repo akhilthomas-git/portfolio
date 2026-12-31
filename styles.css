@@ -2202,6 +2202,62 @@ form em:empty {
 .me {
   cursor: pointer;
 }
+/* One scrollbar for every device: phones and tablets don't let a page style their own, so this one is drawn and the built-in one is hidden */
+.barred {
+  scrollbar-width: none;
+}
+.barred::-webkit-scrollbar {
+  display: none;
+}
+#bar {
+  position: fixed;
+  z-index: 28;
+  top: 24px;
+  right: 0;
+  bottom: 6px;
+  width: 14px;
+}
+#bar.off {
+  display: none;
+}
+#bar b {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#bar b::before {
+  content: '';
+  position: absolute;
+  inset: 0 4px;
+  border-radius: 4px;
+  background: var(--hot);
+  transition: inset 0.2s;
+}
+#bar:hover b::before,
+#bar .held::before {
+  inset: 0 3px;
+}
+@media (pointer: coarse) {
+  #bar {
+    pointer-events: none;
+  }
+  #bar b {
+    width: 22px;
+    pointer-events: auto;
+  }
+  #bar b::before {
+    inset: 0 4px 0 12px;
+  }
+  #bar .held::before {
+    inset: 0 4px 0 10px;
+  }
+}
 /* The mouse pointer is a small dot. It inverts what is under it, so it shows on every colour; text fields keep their normal cursor */
 #dot {
   position: fixed;

@@ -4,7 +4,7 @@ const ME = {
   email: 'akhilthomasinfo@gmail.com',
   photo: '', // path to a photo, or leave empty for the drawn face
   links: [
-    { label: 'GitHub', url: 'https://github.com/akhilthomasofficial' },
+    { label: 'GitHub', url: 'https://github.com/akhilthomas-git' },
     { label: 'LinkedIn', url: 'https://linkedin.com/in/akhil-thomas-2029061b3' },
   ],
   joinedTCS: '2020-12', // year and month you joined; every year count on the page comes from this
@@ -1239,11 +1239,67 @@ const defs = {
     watch($('mail'), () => letters.forEach((l, i) => hop(l, 300 + i * 35, 10)));
   }
 
+  /* Scrollbar: the same orange block on every device. Drag it, or press the track to jump there */
+  {
+    const root = document.documentElement,
+      bar = make('div', { id: 'bar', ariaHidden: 'true' }, document.body),
+      thumb = make('b', {}, bar);
+    let size = 0,
+      room = 0,
+      span = 0,
+      due = 0,
+      grab = null;
+    const place = () => {
+      due = 0;
+      span = root.scrollHeight - innerHeight;
+      bar.classList.toggle('off', span < 2);
+      size = Math.max(44, (bar.clientHeight * innerHeight) / root.scrollHeight);
+      room = bar.clientHeight - size;
+      thumb.style.height = size + 'px';
+      thumb.style.transform = `translateY(${span > 0 ? Math.min(1, Math.max(0, scrollY / span)) * room : 0}px)`;
+    };
+    const ask = () => {
+      due ||= requestAnimationFrame(place);
+    };
+    const go = (y) => scrollTo({ top: (y / (room || 1)) * span, behavior: 'instant' });
+    root.classList.add('barred');
+    place();
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    new ResizeObserver(ask).observe(document.body);
+    thumb.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      e.preventDefault();
+      thumb.setPointerCapture(e.pointerId);
+      thumb.classList.add('held');
+      root.style.scrollSnapType = 'none';
+      grab = { y: e.clientY, from: span > 0 ? (scrollY / span) * room : 0 };
+    });
+    thumb.addEventListener('pointermove', (e) => {
+      if (grab) go(grab.from + e.clientY - grab.y);
+    });
+    const drop = () => {
+      if (grab) {
+        grab = null;
+        thumb.classList.remove('held');
+        root.style.scrollSnapType = '';
+      }
+    };
+    thumb.addEventListener('pointerup', drop);
+    thumb.addEventListener('pointercancel', drop);
+    bar.addEventListener('pointerdown', (e) => {
+      if (e.target === bar && !e.button) {
+        e.preventDefault();
+        go(e.clientY - bar.getBoundingClientRect().top - size / 2);
+      }
+    });
+  }
+
   /* Mouse pointer: a small dot that glides after the mouse, grows over anything you can press or drag, and shrinks while pressed */
   if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) {
     const dot = make('div', { id: 'dot', ariaHidden: 'true' }, document.body),
       root = document.documentElement;
-    const live = 'a,button,label,#face,.me,.now,.nums li,.clock svg,#string';
+    const live = 'a,button,label,#bar b,#face,.me,.now,.nums li,.clock svg,#string';
     let x = 0,
       y = 0,
       tx = 0,
