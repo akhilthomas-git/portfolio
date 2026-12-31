@@ -2205,6 +2205,45 @@ form em:empty {
 .me {
   cursor: pointer;
 }
+/* The portrait in code symbols: beside the headline on wide screens, above it on phones and tablets. --w is the face's width; the
+   canvas is wider so scattered symbols have room. outline-color is only used as the colour of symbols on the move */
+#portrait {
+  --w: min(46vw, 22svh);
+  display: block;
+  flex: none;
+  width: calc(var(--w) * 1.5);
+  aspect-ratio: 472/540;
+  margin: calc(var(--w) * -0.286) 0 calc(var(--w) * -0.286 + 16px) calc(var(--w) * -0.25 - 4px);
+  color: light-dark(#000, #39ff14);
+  outline-color: light-dark(#0b8500, #fff);
+  position: relative;
+  z-index: -1;
+  pointer-events: none;
+}
+@media (min-width: 641px) and (max-width: 999px) {
+  #portrait {
+    --w: min(36vw, 27svh);
+  }
+}
+@media (min-width: 1000px) {
+  .hero {
+    padding-right: min(38vw, 430px);
+  }
+  #portrait {
+    --w: min(35vw, 410px, 62svh);
+    position: absolute;
+    right: calc(var(--w) * -0.25);
+    top: 50%;
+    translate: 0 -52%;
+    margin: 0;
+  }
+  h1 {
+    font-size: clamp(46px, 4.7vw, 57px);
+  }
+}
+html {
+  overflow-x: clip;
+}
 /* One scrollbar for every device: phones and tablets don't let a page style their own, so this one is drawn and the built-in one is hidden */
 .barred {
   scrollbar-width: none;
