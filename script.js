@@ -895,6 +895,9 @@ const defs = {
       el.animate([{ scale: '1' }, { scale: '1.16 .84' }, { scale: '.94 1.08' }, { scale: '1' }], { duration: 380, delay });
   };
 
+  /* Runs once the opening animation has parted, or straight away when there is none */
+  const opened = (fn) =>
+    document.documentElement.classList.contains('loading') ? addEventListener('opened', fn, { once: true }) : fn();
   /* Bursts fly in their own layer over the page, so they never stretch it */
   const layer = make('div', { id: 'sky', ariaHidden: 'true' }, document.body);
   const burst = (el, signs = ['{', '}', ';', '<', '>', '*'], count = 14) => {
@@ -1093,7 +1096,7 @@ const defs = {
         place();
       }
     });
-    hop(pill, 2300);
+    opened(() => hop(pill, 2300));
   }
 
   /* Headline letters hop under the mouse, and once in a wave when the page opens */
@@ -1114,7 +1117,7 @@ const defs = {
       });
     text.replaceWith(' ', group);
     letters.forEach((l, i) => {
-      hop(l, 1300 + i * 45);
+      opened(() => hop(l, 1300 + i * 45));
       l.addEventListener('pointerenter', (e) => {
         if (e.pointerType === 'mouse' && !l.getAnimations().length) hop(l, 0, 18);
       });

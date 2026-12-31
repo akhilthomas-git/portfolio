@@ -22,6 +22,58 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div id="load" aria-hidden="true"><b>{</b><b>}</b><span></span></div>
+    <script>
+      /* Opening animation: braces stretch around the tools I use, then my name, then part like a curtain. It waits for the fonts, never longer than about three seconds, and a click or key skips it */
+      if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+        const root = document.documentElement,
+          box = document.getElementById('load'),
+          word = box.lastChild;
+        const words = ['React', 'Node.js', 'Express', 'MongoDB', 'LangGraph.js'],
+          name = 'Akhil Thomas',
+          t0 = performance.now();
+        let i = 0,
+          ready = false,
+          timer = 0,
+          open = false;
+        const say = (text, cls = '') => {
+          word.textContent = text;
+          word.className = cls;
+          void word.offsetWidth;
+          word.classList.add('in');
+          box.style.setProperty('--w', word.offsetWidth + 'px');
+        };
+        const part = () => {
+          if (open) return;
+          open = true;
+          clearTimeout(timer);
+          root.classList.replace('loading', 'opening');
+          dispatchEvent(new Event('opened'));
+          ['pointerdown', 'keydown'].forEach((n) => removeEventListener(n, part));
+          setTimeout(() => {
+            root.classList.remove('opening');
+            box.remove();
+          }, 900);
+        };
+        const next = () => {
+          if (i >= words.length && (ready || performance.now() - t0 > 2400)) {
+            say(name, 'name');
+            timer = setTimeout(part, 620);
+            return;
+          }
+          say(words[i++ % words.length]);
+          timer = setTimeout(next, 210);
+        };
+        root.classList.add('loading');
+        ['pointerdown', 'keydown'].forEach((n) => addEventListener(n, part));
+        addEventListener('DOMContentLoaded', () => {
+          (document.fonts?.ready || Promise.resolve()).then(() => {
+            ready = true;
+          });
+        });
+        next();
+      }
+    </script>
     <div class="wrap">
       <main id="top">
         <section class="hero">

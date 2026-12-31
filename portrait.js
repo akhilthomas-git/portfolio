@@ -314,12 +314,13 @@ const FACE = [
     frame = busy && seen ? requestAnimationFrame(step) : 0;
   };
   const wake = () => {
-    if (!calm && ready && seen && !frame) {
+    if (!calm && ready && seen && !frame && !root.classList.contains('loading')) {
       last = performance.now() - 16;
       frame = requestAnimationFrame(step);
     }
   };
 
+  addEventListener('opened', wake); // the symbols fly in as the opening animation parts
   if (!calm) {
     addEventListener(
       'pointermove',
