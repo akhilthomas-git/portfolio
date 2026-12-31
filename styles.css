@@ -2318,42 +2318,6 @@ html {
     inset: 0 4px 0 10px;
   }
 }
-/* The mouse pointer is a small dot. It inverts what is under it, so it shows on every colour; text fields keep their normal cursor */
-#dot {
-  position: fixed;
-  z-index: 40;
-  left: -6px;
-  top: -6px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #fff;
-  mix-blend-mode: difference;
-  pointer-events: none;
-  opacity: 0;
-  transition:
-    scale 0.3s cubic-bezier(0.3, 1.5, 0.5, 1),
-    opacity 0.2s;
-}
-#dot.in {
-  opacity: 1;
-}
-#dot.over {
-  scale: 3;
-}
-#dot.press {
-  scale: 0.7;
-}
-#dot.over.press {
-  scale: 2.2;
-}
-.dotted,
-.dotted * {
-  cursor: none !important;
-}
-.dotted :is(input:not([type='checkbox']), select) {
-  cursor: auto !important;
-}
 /* The job label shares the page background, with a thin outline. It sits tilted near the bottom right of the first screen, and stays wherever it is dropped */
 @media (max-width: 900px) {
   .hero {

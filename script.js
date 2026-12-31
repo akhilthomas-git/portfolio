@@ -1288,58 +1288,6 @@ const defs = {
     });
   }
 
-  /* Mouse pointer: a small dot that glides after the mouse, grows over anything you can press or drag, and shrinks while pressed */
-  if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    const dot = make('div', { id: 'dot', ariaHidden: 'true' }, document.body),
-      root = document.documentElement;
-    const live = 'a,button,label,#bar b,#face,.me,.now,.nums li,.clock svg,#string';
-    let x = 0,
-      y = 0,
-      tx = 0,
-      ty = 0,
-      frame = 0,
-      last = 0;
-    const glide = (now) => {
-      const k = 1 - Math.exp(-(now - last) / 22);
-      last = now;
-      x += (tx - x) * k;
-      y += (ty - y) * k;
-      if (Math.hypot(tx - x, ty - y) < 0.2) {
-        x = tx;
-        y = ty;
-        frame = 0;
-      } else frame = requestAnimationFrame(glide);
-      dot.style.translate = `${x}px ${y}px`;
-    };
-    const hide = () => dot.classList.remove('in');
-    addEventListener(
-      'pointermove',
-      (e) => {
-        if (e.pointerType !== 'mouse') return hide();
-        tx = e.clientX;
-        ty = e.clientY;
-        root.classList.add('dotted');
-        const el = e.target.closest ? e.target : root,
-          typing = el.closest('input:not([type=checkbox]),select');
-        if (!dot.classList.contains('in')) {
-          x = tx;
-          y = ty;
-        }
-        dot.classList.toggle('in', !typing);
-        dot.classList.toggle('over', !!el.closest(live));
-        if (!frame) {
-          last = performance.now() - 16;
-          frame = requestAnimationFrame(glide);
-        }
-      },
-      { passive: true },
-    );
-    addEventListener('pointerdown', () => dot.classList.add('press'));
-    ['pointerup', 'pointercancel'].forEach((n) => addEventListener(n, () => dot.classList.remove('press')));
-    root.addEventListener('pointerleave', hide);
-    addEventListener('blur', hide);
-  }
-
   /* The string: it catches on the pointer, bends with it, then twangs back when let go */
   if (!calm) {
     const string = $('string'),
