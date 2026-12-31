@@ -8,8 +8,8 @@
   --line: light-dark(#e2e0df, #383635);
   --pill: light-dark(#000, #f7f7f7);
   --onpill: light-dark(#fff, #000);
-  --hot: #39ff14;
-  --hotink: light-dark(#0b8500, #39ff14);
+  --hot: #17c97b;
+  --hotink: light-dark(#0a7a49, #17c97b);
   --bad: #ff5a36;
   --badink: light-dark(#c62f00, #ff7a5c);
   --ok: #17c97b;
@@ -29,7 +29,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 24px;
 }
-/* Scrollbars: a neon green block on the page colour, like the tile that rolls along the top */
+/* Scrollbars: a green block on the page colour, like the tile that rolls along the top */
 ::-webkit-scrollbar {
   width: 14px;
   height: 14px;
@@ -1079,7 +1079,7 @@ h1 small {
 }
 /* Black cards: the figure in its own colour, over a row of 20 blocks worth 5% each */
 .nums li {
-  --c: #39ff14;
+  --c: #17c97b;
   background: #000;
   color: #fff;
   border-radius: var(--r);
@@ -1216,7 +1216,7 @@ h1 small {
   height: 0.22em;
   overflow: visible;
   fill: none;
-  stroke: var(--q, #39ff14);
+  stroke: var(--q, #17c97b);
   stroke-width: 7;
   stroke-linecap: round;
   transition: stroke 0.4s;
@@ -1242,7 +1242,7 @@ h1 small {
 }
 #qname {
   font-weight: 600;
-  color: var(--q, #39ff14);
+  color: var(--q, #17c97b);
   transition: color 0.4s;
 }
 #qnote {
@@ -1295,7 +1295,7 @@ h1 small {
   font-weight: 500;
 }
 .skills h3 {
-  color: #39ff14;
+  color: #17c97b;
   font: inherit;
   line-height: 1.3;
   letter-spacing: inherit;
@@ -1915,7 +1915,7 @@ form em:empty {
 #contact .in {
   margin-block: auto;
 }
-/* Just the question, the email and one neon string that can be plucked */
+/* Just the question, the email and one green string that can be plucked */
 #contact h2 {
   font-size: clamp(36px, 7.4vw, 96px);
   letter-spacing: -0.04em;
@@ -2188,15 +2188,15 @@ form em:empty {
   translate: 0 -51%;
   width: calc(var(--w) * 1.5);
   aspect-ratio: 510/650;
-  color: light-dark(#0000002b, #39ff1452);
-  outline-color: light-dark(#0b850060, #ffffff70);
+  color: light-dark(#0000002b, #17c97b66);
+  outline-color: light-dark(#0a7a4960, #ffffff70);
   pointer-events: none;
 }
 @media (max-width: 999px) {
   #portrait {
     --w: min(84vw, 60svh);
     right: calc(var(--w) * -0.36);
-    color: light-dark(#00000024, #39ff143d);
+    color: light-dark(#00000024, #17c97b4d);
   }
 }
 html {

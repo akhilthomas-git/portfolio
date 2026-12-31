@@ -299,7 +299,7 @@ const defs = {
   {
     const kit = $('kit'),
       words = [...kit.querySelectorAll('.skills button')],
-      paint = ['#39ff14', '#ffdc4a', '#17c97b', '#9fdcf2', '#c9a7f5', '#f7b3d6'];
+      paint = ['#17c97b', '#ffdc4a', '#ff8b7a', '#9fdcf2', '#c9a7f5', '#f7b3d6'];
     let on = null;
     const speak = (w) => {
       kit.style.setProperty('--q', w.style.getPropertyValue('--c'));
@@ -842,7 +842,7 @@ const defs = {
   const $ = (id) => document.getElementById(id),
     all = (s) => [...document.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const paint = ['#39ff14', '#ffdc4a', '#17c97b', '#9fdcf2', '#c9a7f5', '#f7b3d6'];
+  const paint = ['#17c97b', '#ffdc4a', '#ff8b7a', '#9fdcf2', '#c9a7f5', '#f7b3d6'];
   const make = (tag, props = {}, to) => {
     const e = Object.assign(document.createElement(tag), props);
     to?.append(e);
@@ -1239,7 +1239,7 @@ const defs = {
     watch($('mail'), () => letters.forEach((l, i) => hop(l, 300 + i * 35, 10)));
   }
 
-  /* Scrollbar: the same neon green block on every device. Drag it, or press the track to jump there */
+  /* Scrollbar: the same green block on every device. Drag it, or press the track to jump there */
   {
     const root = document.documentElement,
       bar = make('div', { id: 'bar', ariaHidden: 'true' }, document.body),
