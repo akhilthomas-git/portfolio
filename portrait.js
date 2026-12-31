@@ -138,7 +138,8 @@ const FACE = [
     deep = 0,
     dirty = null, // tiles to redraw in this frame, and in the last one
     old = null,
-    drawn = false;
+    drawn = false,
+    base = null; // the settled symbols as one picture, only used while the portrait forms
 
   /* Every symbol is drawn once in both colours on one sheet, then stamped from there */
   const setup = () => {
@@ -183,17 +184,15 @@ const FACE = [
       if (was) {
         d.x += hx - d.hx;
         d.y += hy - d.hy;
-      } else if (calm) {
+      } else {
         d.x = hx;
         d.y = hy;
-      } else {
-        d.x = hx + (Math.random() - 0.5) * W * 1.6;
-        d.y = hy + (Math.random() - 0.5) * H * 1.6;
       }
       d.hx = hx;
       d.hy = hy;
     });
     ready = true;
+    base = null;
     wide = Math.ceil(full / TILE);
     deep = Math.ceil(tall / TILE);
     dirty = new Uint8Array(wide * deep);
@@ -259,7 +258,7 @@ const FACE = [
   };
   /* One frame. Only symbols that are really moving count, and when none are, the drawing stops until the pointer moves again */
   const step = (now) => {
-    const dt = Math.min(0.032, Math.max(0.001, (now - last) / 1000)),
+    const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000)),
       reach = W * 0.17,
       drag = Math.exp(-11 * dt);
     last = now;
@@ -313,8 +312,10 @@ const FACE = [
     drawn = busy;
     frame = busy && seen ? requestAnimationFrame(step) : 0;
   };
-  /* The portrait stays hidden during the opening animation, then flies together a moment after the name has landed */
-  const DELAY = 500; // milliseconds between the two
+  /* The portrait stays hidden during the opening animation, then forms a moment after the name has landed.
+     Only some symbols fly in, over a finished picture that fades up, and it runs on the clock: a slow device skips frames but never takes longer */
+  const DELAY = 200; // milliseconds between the two
+  const FORM = 800; // milliseconds the portrait takes to form
   let held = !calm && (root.classList.contains('loading') || root.classList.contains('opening'));
   const wake = () => {
     if (!calm && ready && seen && !frame && !held) {
@@ -325,14 +326,61 @@ const FACE = [
 
   if (held) {
     canvas.style.opacity = 0;
-    const show = () => {
+    const share = matchMedia('(pointer:coarse)').matches ? 8 : 5; // one symbol in this many flies
+    const flyers = dots
+      .filter(() => Math.random() < 1 / share)
+      .map((d) => ({ d, x: (Math.random() - 0.5) * 1.6, y: (Math.random() - 0.5) * 1.6 }));
+    const done = () => {
       held = false;
-      canvas.style.opacity = '';
-      canvas.animate({ opacity: [0, 1] }, { duration: 500, easing: 'ease-out' });
+      base = null;
+      if (ready) draw(true);
+      dispatchEvent(new Event('drawn')); // the job label drops after this
       wake();
     };
+    const show = () => {
+      canvas.style.opacity = '';
+      if (!ready || !seen) return done();
+      const t0 = performance.now();
+      const form = (now) => {
+        const t = Math.max(0, (now - t0) / FORM);
+        if (t >= 1 || !seen) return done();
+        if (!base) {
+          draw(true);
+          base = document.createElement('canvas');
+          base.width = canvas.width;
+          base.height = canvas.height;
+          base.getContext('2d').drawImage(canvas, 0, 0);
+        }
+        const k = canvas.width / full,
+          away = (1 - t) ** 3;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.globalAlpha = t * t;
+        ctx.drawImage(base, 0, 0);
+        ctx.globalAlpha = Math.min(1, t * 5) * (1 - t ** 6);
+        ctx.imageSmoothingEnabled = false;
+        for (const f of flyers) {
+          const x = f.d.hx + f.x * W * away,
+            y = f.d.hy + f.y * H * away;
+          ctx.drawImage(
+            sheet,
+            (f.d.t * 2 + f.d.pick) * size,
+            away > 0.02 ? size : 0,
+            size,
+            size,
+            Math.round((x - high) * k),
+            Math.round((y - high) * k),
+            size,
+            size,
+          );
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(form);
+      };
+      requestAnimationFrame(form);
+    };
     addEventListener('landed', () => setTimeout(show, DELAY), { once: true });
-  }
+  } else setTimeout(() => dispatchEvent(new Event('drawn')));
   if (!calm) {
     addEventListener(
       'pointermove',
@@ -348,7 +396,7 @@ const FACE = [
       wake();
     });
     addEventListener('click', (e) => {
-      if (!seen || e.target.closest?.('a,button,.now,.face,.me')) return;
+      if (!seen || held || e.target.closest?.('a,button,.now,.face,.me')) return;
       const b = canvas.getBoundingClientRect(),
         x = e.clientX - b.x,
         y = e.clientY - b.y;

@@ -957,7 +957,7 @@ const defs = {
     });
   }
 
-  /* The job label: it falls in from the top after the opening animation, bounces and settles. Drag it and it stays where it is dropped, leaning left or right the way it was moved. A quick flick makes it glide, bounce off the edges and stop there; a tap makes it hop */
+  /* The job label: it falls in from the top once the portrait has formed, bounces and settles. Drag it and it stays where it is dropped, leaning left or right the way it was moved. A quick flick makes it glide, bounce off the edges and stop there; a tap makes it hop */
   {
     const pill = document.querySelector('.hero .now'),
       hero = pill.closest('.hero');
@@ -1101,9 +1101,9 @@ const defs = {
     });
     /* The fall: gravity, a bounce at half speed each time, and a swing to the other side on every landing */
     const fall = (now) => {
-      const dt = Math.min(0.03, Math.max(0, (now - last) / 1000));
+      const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
       last = now;
-      vy += 2600 * dt;
+      vy += 4200 * dt;
       y += vy * dt;
       if (y >= 0 && vy > 0) {
         y = 0;
@@ -1128,13 +1128,20 @@ const defs = {
       a = swing;
       y = -(pill.offsetTop + pill.offsetHeight + 60);
       place();
-      opened(() =>
-        setTimeout(() => {
-          y = -(pill.offsetTop + pill.offsetHeight + 60);
-          last = performance.now();
-          frame = requestAnimationFrame(fall);
-        }, 700),
-      );
+      /* It waits for the portrait to finish forming, so the two never compete; if the portrait can't be drawn, it drops anyway */
+      let due = 0;
+      const begin = () => {
+        if (!falling) return;
+        clearTimeout(due);
+        removeEventListener('drawn', begin);
+        y = -(pill.offsetTop + pill.offsetHeight + 60);
+        last = performance.now();
+        frame = requestAnimationFrame(fall);
+      };
+      addEventListener('drawn', begin);
+      opened(() => {
+        due = setTimeout(begin, 4000);
+      });
     }
   }
 
