@@ -156,22 +156,85 @@ pre {
   }
 }
 /* Every section is one full screen, with its content centred */
-/* The button matches the job label beside it in height and text size; its tap area stays larger */
-.hero .cta .btn {
+/* "Get in touch" is a text link, the same text size as the job label. Its arrow nudges once after the page opens, then runs off and comes back in on hover or keyboard focus */
+.touch {
   position: relative;
-  min-height: 0;
-  padding: 10px 19px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
   font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
 }
-.hero .cta .btn::after {
+.touch::after {
   content: '';
   position: absolute;
-  inset: -5px 0;
+  inset: -5px -10px;
+}
+.touch span {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100%/100% 2px;
+  padding-bottom: 2px;
+}
+.touch i {
+  display: block;
+  flex: none;
+  width: 22px;
+  height: 18px;
+  overflow: hidden;
+}
+.touch svg {
+  display: block;
+  width: 22px;
+  height: 18px;
+  fill: none;
+  stroke: var(--hotink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: nudge 0.6s 2.6s ease-in-out 2;
+}
+@keyframes nudge {
+  50% {
+    transform: translateX(-7px);
+  }
+}
+@keyframes dash {
+  45% {
+    transform: translateX(24px);
+  }
+  46% {
+    transform: translateX(-24px);
+  }
+}
+@keyframes redraw {
+  from {
+    background-size: 0 2px;
+  }
+}
+.touch:focus-visible svg {
+  animation: dash 0.5s ease-in-out;
+}
+.touch:focus-visible span {
+  animation: redraw 0.45s ease-out;
+}
+@media (hover: hover) {
+  .touch:hover {
+    color: var(--hotink);
+  }
+  .touch:hover svg {
+    animation: dash 0.5s ease-in-out;
+  }
+  .touch:hover span {
+    animation: redraw 0.45s ease-out;
+  }
 }
 @media (max-width: 900px) {
-  .hero .cta .btn {
-    padding: 7px 14px;
+  .touch {
     font-size: 14px;
+    padding: 6px 0;
   }
   .hero .now {
     gap: 8px;
