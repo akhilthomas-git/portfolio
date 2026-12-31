@@ -961,7 +961,7 @@ const defs = {
       frame = 0;
     const place = () => {
       pill.style.translate = `${x}px ${y}px`;
-      pill.style.rotate = `${a}deg`;
+      pill.style.rotate = `${a - 4}deg`;
     };
     const rest = () => {
       x = y = a = vx = vy = va = 0;
