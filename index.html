@@ -66,6 +66,7 @@
           const done = () => {
             root.classList.remove('opening');
             box.remove();
+            dispatchEvent(new Event('landed'));
           };
           /* The first screen is not showing, for example after a refresh further down the page: just fade */
           if (!me || !f || f.bottom < 0 || f.top > innerHeight) {

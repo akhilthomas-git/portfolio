@@ -313,14 +313,26 @@ const FACE = [
     drawn = busy;
     frame = busy && seen ? requestAnimationFrame(step) : 0;
   };
+  /* The portrait stays hidden during the opening animation, then flies together a moment after the name has landed */
+  const DELAY = 500; // milliseconds between the two
+  let held = !calm && (root.classList.contains('loading') || root.classList.contains('opening'));
   const wake = () => {
-    if (!calm && ready && seen && !frame && !root.classList.contains('loading')) {
+    if (!calm && ready && seen && !frame && !held) {
       last = performance.now() - 16;
       frame = requestAnimationFrame(step);
     }
   };
 
-  addEventListener('opened', wake); // the symbols fly in as the opening animation parts
+  if (held) {
+    canvas.style.opacity = 0;
+    const show = () => {
+      held = false;
+      canvas.style.opacity = '';
+      canvas.animate({ opacity: [0, 1] }, { duration: 500, easing: 'ease-out' });
+      wake();
+    };
+    addEventListener('landed', () => setTimeout(show, DELAY), { once: true });
+  }
   if (!calm) {
     addEventListener(
       'pointermove',
