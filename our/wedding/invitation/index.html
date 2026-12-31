@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Our wedding invitation</title>
+    <meta property="og:title" content="Our wedding invitation" />
+    <meta property="og:description" content="We would love to have you with us." />
+    <meta name="theme-color" content="#0f3b2c" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f3b2c'/%3E%3Cg fill='%23fff'%3E%3Cellipse cx='16' cy='9' rx='4' ry='6'/%3E%3Cellipse cx='16' cy='9' rx='4' ry='6' transform='rotate(72 16 16)'/%3E%3Cellipse cx='16' cy='9' rx='4' ry='6' transform='rotate(144 16 16)'/%3E%3Cellipse cx='16' cy='9' rx='4' ry='6' transform='rotate(216 16 16)'/%3E%3Cellipse cx='16' cy='9' rx='4' ry='6' transform='rotate(288 16 16)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23d9a93a'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Rozha+One&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --leaf: #0f3b2c;
+        --deep: #0a2a1f;
+        --cloth: #fffdf6;
+        --gold: #c8962e;
+        --shine: #ecc766;
+        --ink: #14382b;
+        --soft: #4d6358;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: var(--leaf);
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        color: var(--ink);
+        font:
+          19px/1.55 Mukta,
+          system-ui,
+          sans-serif;
+        background: var(--leaf);
+        overflow-x: clip;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      /* Jasmine strings hang from the top edge, long at the sides and short in the middle */
+      #garland {
+        position: absolute;
+        z-index: 3;
+        inset: 0 0 auto;
+        height: 0;
+        pointer-events: none;
+      }
+      #garland svg {
+        position: absolute;
+        top: -8px;
+        width: 30px;
+        margin-left: -15px;
+        overflow: visible;
+        transform-origin: 50% 0;
+        animation: sway var(--t, 5s) var(--d, 0s) ease-in-out infinite alternate;
+      }
+      @keyframes sway {
+        from {
+          rotate: -2.4deg;
+        }
+        to {
+          rotate: 2.4deg;
+        }
+      }
+      /* The invitation is a length of kasavu: off-white cotton with woven gold borders */
+      .cloth {
+        position: relative;
+
+        width: min(760px, 100% - 32px);
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        background: var(--cloth);
+        box-shadow: 0 0 60px #0006;
+        animation: unroll 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+        transform-origin: 50% 0;
+      }
+      @keyframes unroll {
+        from {
+          clip-path: inset(0 0 100% 0);
+        }
+        to {
+          clip-path: inset(0);
+        }
+      }
+      .cloth::before,
+      .cloth::after {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        width: 20px;
+        background: linear-gradient(
+          90deg,
+          var(--gold) 0 2px,
+          #0000 2px 5px,
+          var(--gold) 5px 15px,
+          #0000 15px 18px,
+          var(--gold) 18px
+        );
+      }
+      .cloth::before {
+        left: 0;
+      }
+      .cloth::after {
+        right: 0;
+      }
+      .words {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: clamp(190px, 30svh, 260px) clamp(38px, 9vw, 90px) 56px;
+      }
+      .words > * {
+        animation: rise 0.8s var(--w, 0.7s) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+      }
+      p {
+        margin: 0;
+        max-width: 34ch;
+        text-wrap: balance;
+      }
+      h1 {
+        margin: 0.28em 0 0.34em;
+        font:
+          400 clamp(50px, 13vw, 112px)/1 'Rozha One',
+          Georgia,
+          serif;
+        color: var(--ink);
+        width: 100%;
+      }
+      h1 span {
+        display: block;
+      }
+      h1 i {
+        display: block;
+        font-style: normal;
+        font-size: 0.5em;
+        line-height: 1.3;
+        color: var(--gold);
+      }
+      #date {
+        font:
+          400 clamp(25px, 5.4vw, 38px)/1.2 'Rozha One',
+          Georgia,
+          serif;
+        max-width: none;
+      }
+      #time {
+        margin-top: 6px;
+      }
+      .where {
+        margin-top: 26px;
+      }
+      .where b {
+        display: block;
+        font-weight: 600;
+        font-size: 21px;
+      }
+      .where span {
+        color: var(--soft);
+      }
+      #days {
+        margin-top: 26px;
+        color: #8a6212;
+        font-weight: 600;
+      }
+      .acts {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 30px;
+      }
+      .acts a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 22px;
+        border-radius: 4px;
+        background: var(--leaf);
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .acts a + a {
+        background: none;
+        color: var(--ink);
+        box-shadow: inset 0 0 0 2px var(--gold);
+      }
+      .acts a:hover {
+        background: #1a5a44;
+      }
+      .acts a + a:hover {
+        background: #f6e9c5;
+      }
+      :focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      /* The broad woven end of the cloth */
+      .pallu {
+        position: relative;
+        z-index: 1;
+        height: 112px;
+        flex: none;
+        background: var(--gold);
+      }
+      .pallu svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .petal {
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 13px;
+        height: 9px;
+        border-radius: 80% 10% 80% 10%;
+        background: #fff;
+        box-shadow: 0 1px 3px #0003;
+        pointer-events: none;
+      }
+      @media (max-width: 520px) {
+        .cloth {
+          width: calc(100% - 20px);
+        }
+        .cloth::before,
+        .cloth::after {
+          width: 14px;
+          background: linear-gradient(
+            90deg,
+            var(--gold) 0 2px,
+            #0000 2px 4px,
+            var(--gold) 4px 10px,
+            #0000 10px 12px,
+            var(--gold) 12px
+          );
+        }
+        .words {
+          padding-inline: 30px;
+        }
+        .pallu {
+          height: 88px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="garland" aria-hidden="true"></div>
+    <main class="cloth">
+      <div class="words">
+        <p>Together with our families, we invite you to celebrate our wedding</p>
+        <h1 id="names" style="--w: 0.85s"></h1>
+        <p id="date" style="--w: 1s"></p>
+        <p id="time" style="--w: 1.05s"></p>
+        <p class="where" style="--w: 1.15s"><b id="venue"></b><span id="address"></span></p>
+        <p id="days" style="--w: 1.25s" hidden></p>
+        <div class="acts" style="--w: 1.35s">
+          <a id="map" target="_blank" rel="noopener" hidden>Get directions</a
+          ><a id="cal" download="wedding.ics" hidden>Add to calendar</a>
+        </div>
+      </div>
+      <div class="pallu" aria-hidden="true">
+        <svg>
+          <defs>
+            <pattern id="weave" width="56" height="112" patternUnits="userSpaceOnUse">
+              <path d="M0 7h56M0 105h56" stroke="#fffdf6" stroke-width="3" />
+              <path d="M28 20l22 36-22 36L6 56z" fill="none" stroke="#fffdf6" stroke-width="3" />
+              <path d="M28 38l11 18-11 18-11-18z" fill="#0f3b2c" />
+              <path d="M0 44l7 12-7 12zM56 44l-7 12 7 12z" fill="#fffdf6" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="112" fill="url(#weave)" />
+        </svg>
+      </div>
+    </main>
+
+    <script>
+      /* ---------- Your wedding details: edit only these lines ---------- */
+      const WEDDING = {
+        names: ['Name', 'Name'],
+        start: '', // date and time in India, for example '2027-02-14T11:30'
+        hours: 3, // how long it lasts, for the calendar entry
+        venue: '', // for example 'Name of the church or hall'
+        address: '', // for example 'Street, Kochi, Kerala'
+      };
+      /* The countdown, directions and calendar buttons appear by themselves once the details above are filled in */
+      {
+        const $ = (id) => document.getElementById(id),
+          W = WEDDING,
+          calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+        const line = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+        $('names').append(line('span', W.names[0]), line('i', '&'), line('span', W.names[1]));
+        $('venue').textContent = W.venue || 'Venue to be announced';
+        $('address').textContent = W.address;
+        const day = W.start ? new Date(W.start + ':00+05:30') : null;
+        if (day && !isNaN(day)) {
+          const say = (o) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', ...o }).format(day);
+          $('date').textContent = say({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+          $('time').textContent = say({ hour: 'numeric', minute: '2-digit', hour12: true });
+          const midnight = (d) => Math.floor((d.getTime() / 6e4 + 330) / 1440),
+            left = midnight(day) - midnight(new Date());
+          if (left >= 0) {
+            $('days').hidden = false;
+            $('days').textContent = left > 1 ? `${left} days to go` : left ? 'Tomorrow' : 'Today';
+          }
+          const stamp = (d) => d.toISOString().replace(/[-:]|\.\d+/g, ''),
+            safe = (t) => t.replace(/([\\,;])/g, '\\$1');
+          const ics = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Wedding//EN',
+            'BEGIN:VEVENT',
+            'UID:' + stamp(day) + '-wedding',
+            'DTSTAMP:' + stamp(new Date()),
+            'DTSTART:' + stamp(day),
+            'DTEND:' + stamp(new Date(+day + W.hours * 36e5)),
+            'SUMMARY:' + safe(`Wedding of ${W.names[0]} and ${W.names[1]}`),
+            'LOCATION:' + safe([W.venue, W.address].filter(Boolean).join(', ')),
+            'END:VEVENT',
+            'END:VCALENDAR',
+          ].join('\r\n');
+          $('cal').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+          $('cal').hidden = false;
+        } else $('date').textContent = 'Date to be announced';
+        if (W.address) {
+          $('map').href =
+            'https://www.google.com/maps/search/?api=1&query=' +
+            encodeURIComponent([W.venue, W.address].filter(Boolean).join(', '));
+          $('map').hidden = false;
+        }
+
+        /* Long names shrink to fit the cloth instead of breaking in the middle */
+        const fit = () => {
+          const h = $('names');
+          h.style.fontSize = '';
+          let size = parseFloat(getComputedStyle(h).fontSize);
+          while (size > 24 && h.scrollWidth > h.clientWidth) h.style.fontSize = (size -= 2) + 'px';
+        };
+        fit();
+        document.fonts?.ready.then(fit);
+        addEventListener('resize', fit);
+
+        /* Jasmine strings */
+        const flower = (y) =>
+          `<g transform="translate(15 ${y}) rotate(${(y * 37) % 72}) scale(${0.92 + (y % 5) / 30})">${[0, 72, 144, 216, 288].map((a) => `<ellipse cy="-6.5" rx="4" ry="6.5" transform="rotate(${a})" fill="#fff" stroke="#b9c9b4" stroke-width=".7"/>`).join('')}<circle r="2" fill="#ecc766"/></g>`;
+        const hang = () => {
+          const n = Math.max(7, Math.min(19, Math.round(innerWidth / 62)) | 1),
+            short = innerHeight < 700 ? 3 : 4;
+          $('garland').innerHTML = Array.from({ length: n }, (_, i) => {
+            const u = Math.abs((i / (n - 1)) * 2 - 1),
+              count = Math.round(short + u * u * (innerWidth < 600 ? 7 : 15) + (i % 2) * 1.5),
+              h = count * 17 + 26;
+            return `<svg viewBox="0 0 30 ${h}" height="${h}" style="left:${((i + 0.5) / n) * 100}%;--t:${4 + ((i * 7) % 5) * 0.5}s;--d:${-i * 0.9}s"><path d="M15 0V${h - 12}" stroke="#7da06f" stroke-width="1.5"/>${Array.from({ length: count }, (_, k) => flower(k * 17 + 14)).join('')}<path d="M15 ${h - 20}q-7 9 0 18 7-9 0-18z" fill="#d9a93a"/></svg>`;
+          }).join('');
+        };
+        hang();
+        let wide = innerWidth;
+        addEventListener('resize', () => {
+          if (innerWidth !== wide) {
+            wide = innerWidth;
+            hang();
+          }
+        });
+
+        /* A few petals fall when the page opens, and more wherever someone taps */
+        const fall = (x, y, count) => {
+          if (calm) return;
+          for (let i = 0; i < count; i++) {
+            const p = document.body.appendChild(
+                Object.assign(document.createElement('i'), { className: 'petal', ariaHidden: 'true' }),
+              ),
+              a = x(),
+              dx = (Math.random() - 0.5) * 160,
+              spin = Math.random() * 540;
+            p.animate(
+              [
+                { transform: `translate(${a}px,${y}px)`, opacity: 1 },
+                {
+                  transform: `translate(${a + dx}px,${y + (innerHeight - y) * 0.5}px) rotate(${spin}deg)`,
+                  opacity: 1,
+                  offset: 0.5,
+                },
+                { transform: `translate(${a + dx * 0.3}px,${innerHeight + 20}px) rotate(${spin * 2}deg)`, opacity: 0.6 },
+              ],
+              {
+                duration: 3200 + Math.random() * 2800,
+                delay: count > 12 ? Math.random() * 2500 : 0,
+                easing: 'linear',
+                fill: 'both',
+              },
+            ).onfinish = () => p.remove();
+          }
+        };
+        setTimeout(() => fall(() => Math.random() * innerWidth, -20, 24), 1200);
+        addEventListener('click', (e) => {
+          if (!e.target.closest('a')) fall(() => e.clientX + (Math.random() - 0.5) * 60, e.clientY, 9);
+        });
+      }
+    </script>
+  </body>
+</html>
