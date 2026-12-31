@@ -8,6 +8,7 @@ My personal portfolio: a responsive, animated single-page site in plain HTML, CS
 
 - **Opening animation:** curly braces stretch around my stack, settle on my name, then part like a curtain
 - **Portrait in code symbols:** drawn on a canvas; the symbols move away from the mouse and scatter on a click
+- **Things to play with:** a job label to drag or flick around, headings that hop, and a string to pluck by the email address
 - **At a glance:** experience timeline, a stack of cards to shuffle, and a live clock for Kochi
 - **Results, projects and skills**
 - **Three demos that run in the browser with made-up data:** a role-based rate limiter, a MongoDB error handler and a form built from JSON
