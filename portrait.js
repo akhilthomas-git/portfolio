@@ -127,16 +127,22 @@ const FACE = [
     H = 0,
     cell = 0,
     high = 0,
-    stamps = [],
+    sheet = null,
+    size = 0,
     ready = false,
     seen = false,
     frame = 0,
     last = 0,
-    mouse = null;
+    point = null, // the pointer, in window coordinates
+    wide = 0,
+    deep = 0,
+    dirty = null, // tiles to redraw in this frame, and in the last one
+    old = null,
+    drawn = false;
 
-  /* Every symbol is drawn once in both colours, then stamped, so thousands of them stay smooth */
+  /* Every symbol is drawn once in both colours on one sheet, then stamped from there */
   const setup = () => {
-    const ratio = Math.min(3, devicePixelRatio || 1),
+    const ratio = Math.min(2, devicePixelRatio || 1),
       was = W;
     full = canvas.clientWidth;
     W = full / 1.5; // the outer sixth on each side is room for scattered symbols
@@ -154,19 +160,19 @@ const FACE = [
           .backgroundColor.match(/[\d.]+/g)
           .slice(0, 3)
           .reduce((a, b) => a + +b, 0) < 380;
-    const size = Math.ceil(high * 2 * ratio);
-    stamps = [style.color, style.outlineColor].map((color) =>
-      ramp.map((pair, t) =>
-        pair.map((sign) => {
-          const s = document.createElement('canvas'),
-            p = s.getContext('2d');
-          s.width = s.height = size;
-          p.font = `700 ${high * (1 + (0.75 * t) / 9) * ratio}px "JetBrains Mono",monospace`;
-          p.textAlign = 'center';
-          p.textBaseline = 'middle';
+    size = Math.ceil(high * 2 * ratio);
+    sheet = document.createElement('canvas');
+    sheet.width = size * 20;
+    sheet.height = size * 2;
+    const p = sheet.getContext('2d');
+    p.textAlign = 'center';
+    p.textBaseline = 'middle';
+    [style.color, style.outlineColor].forEach((color, row) =>
+      ramp.forEach((pair, t) =>
+        pair.forEach((sign, n) => {
           p.fillStyle = color;
-          p.fillText(sign, size / 2, size / 2);
-          return s;
+          p.font = `700 ${high * (1 + (0.75 * t) / 9) * ratio}px "JetBrains Mono",monospace`;
+          p.fillText(sign, (t * 2 + n + 0.5) * size, (row + 0.5) * size);
         }),
       ),
     );
@@ -188,55 +194,123 @@ const FACE = [
       d.hy = hy;
     });
     ready = true;
-    draw();
+    wide = Math.ceil(full / TILE);
+    deep = Math.ceil(tall / TILE);
+    dirty = new Uint8Array(wide * deep);
+    old = new Uint8Array(wide * deep);
+    draw(true);
     wake();
   };
-  const draw = () => {
-    const k = canvas.width / full,
-      w = high * 2;
-    ctx.setTransform(k, 0, 0, k, 0, 0);
-    ctx.clearRect(0, 0, full, tall);
-    for (const d of dots)
-      ctx.drawImage(
-        stamps[Math.abs(d.x - d.hx) + Math.abs(d.y - d.hy) > high * 1.2 ? 1 : 0][d.t][d.pick],
-        d.x - high,
-        d.y - high,
-        w,
-        w,
-      );
+  /* The picture is split into square tiles, and only tiles with something moving in them are redrawn, so a small movement costs a small amount of work */
+  const TILE = 24;
+  const mark = (d, list) => {
+    const x1 = Math.min(wide - 1, Math.floor((d.x + high) / TILE)),
+      y1 = Math.min(deep - 1, Math.floor((d.y + high) / TILE));
+    for (let y = Math.max(0, Math.floor((d.y - high) / TILE)); y <= y1; y++)
+      for (let x = Math.max(0, Math.floor((d.x - high) / TILE)); x <= x1; x++) list[y * wide + x] = 1;
   };
+  const draw = (all) => {
+    const k = canvas.width / full;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.save();
+    if (all) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    else {
+      ctx.beginPath();
+      for (let y = 0; y < deep; y++)
+        for (let x = 0; x < wide; x++) {
+          if (!dirty[y * wide + x] && !old[y * wide + x]) continue;
+          let end = x + 1;
+          while (end < wide && (dirty[y * wide + end] || old[y * wide + end])) end++;
+          const l = Math.round(x * TILE * k),
+            t = Math.round(y * TILE * k),
+            w = Math.round(end * TILE * k) - l,
+            h = Math.round((y + 1) * TILE * k) - t;
+          ctx.rect(l, t, w, h);
+          ctx.clearRect(l, t, w, h);
+          x = end;
+        }
+      ctx.clip();
+    }
+    const touched = (x, y) => {
+      const i = Math.floor(y / TILE) * wide + Math.floor(x / TILE);
+      return dirty[i] || old[i];
+    };
+    for (const d of dots) {
+      const l = d.x - high * 0.9,
+        r = d.x + high * 0.9,
+        t = d.y - high * 0.9,
+        b = d.y + high * 0.9;
+      if (!all && !d.on && !touched(l, t) && !touched(r, t) && !touched(l, b) && !touched(r, b)) continue;
+      const row = Math.abs(d.x - d.hx) + Math.abs(d.y - d.hy) > high * 1.2 ? 1 : 0;
+      ctx.drawImage(
+        sheet,
+        (d.t * 2 + d.pick) * size,
+        row * size,
+        size,
+        size,
+        Math.round((d.x - high) * k),
+        Math.round((d.y - high) * k),
+        size,
+        size,
+      );
+    }
+    ctx.restore();
+  };
+  /* One frame. Only symbols that are really moving count, and when none are, the drawing stops until the pointer moves again */
   const step = (now) => {
     const dt = Math.min(0.032, Math.max(0.001, (now - last) / 1000)),
       reach = W * 0.17,
-      drag = Math.exp(-7.5 * dt);
+      drag = Math.exp(-11 * dt);
     last = now;
-    let busy = !!mouse;
+    let mx = 0,
+      my = 0,
+      near = false;
+    if (point) {
+      const b = canvas.getBoundingClientRect();
+      mx = point.x - b.x;
+      my = point.y - b.y;
+      near = mx > 0 && mx < full && my > 0 && my < tall;
+    }
+    let busy = false;
+    [old, dirty] = [dirty, old];
+    dirty.fill(0);
     for (const d of dots) {
       let ax = (d.hx - d.x) * 70,
-        ay = (d.hy - d.y) * 70;
-      if (mouse) {
-        const dx = d.x - mouse.x,
-          dy = d.y - mouse.y,
-          far = Math.hypot(dx, dy) || 1;
-        if (far < reach) {
-          const push = (1 - far / reach) * W * 22;
-          ax += (dx / far) * push;
-          ay += (dy / far) * push;
+        ay = (d.hy - d.y) * 70,
+        pushed = false;
+      if (near) {
+        const dx = d.x - mx,
+          dy = d.y - my;
+        if (dx < reach && dx > -reach && dy < reach && dy > -reach) {
+          const far = Math.sqrt(dx * dx + dy * dy) || 1;
+          if (far < reach) {
+            const push = (1 - far / reach) * W * 22;
+            ax += (dx / far) * push;
+            ay += (dy / far) * push;
+            pushed = true;
+          }
         }
       }
-      d.vx = (d.vx + ax * dt) * drag;
-      d.vy = (d.vy + ay * dt) * drag;
-      d.x += d.vx * dt;
-      d.y += d.vy * dt;
-      if (!busy && Math.abs(d.x - d.hx) + Math.abs(d.y - d.hy) + (Math.abs(d.vx) + Math.abs(d.vy)) * 0.05 > 0.25) busy = true;
-    }
-    if (!busy)
-      dots.forEach((d) => {
+      if (Math.abs(ax) + Math.abs(ay) < 60 && Math.abs(d.vx) + Math.abs(d.vy) < 12) {
+        d.vx = d.vy = 0; // settled
+        if (pushed || (d.x === d.hx && d.y === d.hy)) {
+          d.on = false;
+          continue;
+        }
         d.x = d.hx;
         d.y = d.hy;
-        d.vx = d.vy = 0;
-      });
-    draw();
+      } else {
+        d.vx = (d.vx + ax * dt) * drag;
+        d.vy = (d.vy + ay * dt) * drag;
+        d.x += d.vx * dt;
+        d.y += d.vy * dt;
+      }
+      d.on = busy = true;
+      mark(d, dirty);
+    }
+    if (busy || drawn) draw(false);
+    drawn = busy;
     frame = busy && seen ? requestAnimationFrame(step) : 0;
   };
   const wake = () => {
@@ -251,17 +325,14 @@ const FACE = [
       'pointermove',
       (e) => {
         if (e.pointerType !== 'mouse' || !seen) return;
-        const b = canvas.getBoundingClientRect(),
-          x = e.clientX - b.x,
-          y = e.clientY - b.y,
-          near = x > 0 && x < full && y > 0 && y < tall;
-        mouse = near ? { x, y } : null;
-        if (near) wake();
+        point = { x: e.clientX, y: e.clientY };
+        wake();
       },
       { passive: true },
     );
     root.addEventListener('pointerleave', () => {
-      mouse = null;
+      point = null;
+      wake();
     });
     addEventListener('click', (e) => {
       if (!seen || e.target.closest?.('a,button,.now,.face,.me')) return;

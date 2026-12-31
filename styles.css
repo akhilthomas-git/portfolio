@@ -2390,6 +2390,10 @@ html {
     0 0 0 1px #6b6664,
     0 16px 30px #00000052;
 }
+/* Looping animations rest while their section is off the screen */
+.away :is(.orn, .orn *, .cue svg, .now i, .lids, .clock svg *, .fan svg *, #try svg) {
+  animation-play-state: paused;
+}
 /* One word in each big heading gets a coloured block, like your name */
 .blk {
   padding: 0 0.1em 0.04em;

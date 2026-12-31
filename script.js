@@ -389,20 +389,37 @@ const defs = {
     });
   }
 
-  /* The face watches the pointer */
-  if (!calm)
+  /* The face watches the pointer: once per frame at most, and only while the first screen is showing */
+  if (!calm) {
+    let px = 0,
+      py = 0,
+      due = 0;
+    const look = () => {
+      due = 0;
+      const b = $('face').getBoundingClientRect(),
+        x = px - b.x - b.width / 2,
+        y = py - b.y - b.height / 2,
+        d = Math.hypot(x, y) || 1,
+        k = Math.min(7, d / 25);
+      if (b.bottom > 0)
+        $('eyes')?.setAttribute('transform', `translate(${((x / d) * k).toFixed(1)} ${((y / d) * k).toFixed(1)})`);
+    };
     addEventListener(
       'pointermove',
       (e) => {
-        const b = $('face').getBoundingClientRect(),
-          x = e.clientX - b.x - b.width / 2,
-          y = e.clientY - b.y - b.height / 2,
-          d = Math.hypot(x, y) || 1,
-          k = Math.min(7, d / 25);
-        $('eyes')?.setAttribute('transform', `translate(${(x / d) * k} ${(y / d) * k})`);
+        px = e.clientX;
+        py = e.clientY;
+        due ||= requestAnimationFrame(look);
       },
       { passive: true },
     );
+  }
+
+  /* Looping animations rest while their section is off the screen */
+  {
+    const rest = new IntersectionObserver((xs) => xs.forEach((x) => x.target.classList.toggle('away', !x.isIntersecting)));
+    document.querySelectorAll('.hero,.screen').forEach((s) => rest.observe(s));
+  }
 
   /* Stack fan */
   let top = 0,
