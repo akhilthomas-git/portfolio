@@ -299,7 +299,7 @@ const defs = {
   {
     const kit = $('kit'),
       words = [...kit.querySelectorAll('.skills button')],
-      paint = ['#ff6b12', '#ffdc4a', '#17c97b', '#9fdcf2', '#c9a7f5', '#f7b3d6'];
+      paint = ['#39ff14', '#ffdc4a', '#17c97b', '#9fdcf2', '#c9a7f5', '#f7b3d6'];
     let on = null;
     const speak = (w) => {
       kit.style.setProperty('--q', w.style.getPropertyValue('--c'));
@@ -667,8 +667,8 @@ const defs = {
             [
               { transform: at(70, 0) },
               { transform: at(w / 2 - 17, y), offset: 0.45, background: '#17c97b' },
-              { transform: at(w / 2 - 60, y + 25), background: '#ff6b12', offset: 0.7 },
-              { transform: at(w / 2 - 85, 85), background: '#ff6b12', opacity: 0 },
+              { transform: at(w / 2 - 60, y + 25), background: '#ff5a36', offset: 0.7 },
+              { transform: at(w / 2 - 85, 85), background: '#ff5a36', opacity: 0 },
             ],
             { duration: 1000, easing: 'ease-out' },
           );
@@ -705,7 +705,7 @@ const defs = {
   const kinds = Object.keys(errs),
     tried = new Set();
   let thrown = kinds[0];
-  /* The error leaves MongoDB orange, meets the handler at the gate, and reaches the client green */
+  /* The error leaves MongoDB red, meets the handler at the gate, and reaches the client green */
   const fly = () => {
     if (calm) return;
     const d = document.createElement('span'),
@@ -715,8 +715,8 @@ const defs = {
     $('errtrack').append(d);
     d.animate(
       [
-        { transform: at(80), background: '#ff6b12' },
-        { transform: at(w / 2 - 17), background: '#ff6b12', offset: 0.45 },
+        { transform: at(80), background: '#ff5a36' },
+        { transform: at(w / 2 - 17), background: '#ff5a36', offset: 0.45 },
         { transform: at(w / 2 + 17), background: '#17c97b', offset: 0.6 },
         { transform: at(w - 40), background: '#17c97b' },
       ],
@@ -842,7 +842,7 @@ const defs = {
   const $ = (id) => document.getElementById(id),
     all = (s) => [...document.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const paint = ['#ff6b12', '#ffdc4a', '#17c97b', '#9fdcf2', '#c9a7f5', '#f7b3d6'];
+  const paint = ['#39ff14', '#ffdc4a', '#17c97b', '#9fdcf2', '#c9a7f5', '#f7b3d6'];
   const make = (tag, props = {}, to) => {
     const e = Object.assign(document.createElement(tag), props);
     to?.append(e);
@@ -1239,7 +1239,7 @@ const defs = {
     watch($('mail'), () => letters.forEach((l, i) => hop(l, 300 + i * 35, 10)));
   }
 
-  /* Scrollbar: the same orange block on every device. Drag it, or press the track to jump there */
+  /* Scrollbar: the same neon green block on every device. Drag it, or press the track to jump there */
   {
     const root = document.documentElement,
       bar = make('div', { id: 'bar', ariaHidden: 'true' }, document.body),

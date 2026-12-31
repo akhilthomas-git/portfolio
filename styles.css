@@ -8,8 +8,10 @@
   --line: light-dark(#e2e0df, #383635);
   --pill: light-dark(#000, #f7f7f7);
   --onpill: light-dark(#fff, #000);
-  --hot: #ff6b12;
-  --hotink: light-dark(#dd5000, #ff8136);
+  --hot: #39ff14;
+  --hotink: light-dark(#0b8500, #39ff14);
+  --bad: #ff5a36;
+  --badink: light-dark(#c62f00, #ff7a5c);
   --ok: #17c97b;
   --r: 8px;
 }
@@ -27,7 +29,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 24px;
 }
-/* Scrollbars: an orange block on the page colour, like the tile that rolls along the top */
+/* Scrollbars: a neon green block on the page colour, like the tile that rolls along the top */
 ::-webkit-scrollbar {
   width: 14px;
   height: 14px;
@@ -37,7 +39,7 @@ html {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--hot);
+  background: var(--hotink);
   border: 4px solid var(--bg);
   border-radius: 8px;
 }
@@ -47,7 +49,7 @@ html {
 }
 @supports not selector(::-webkit-scrollbar) {
   * {
-    scrollbar-color: var(--hot) var(--bg);
+    scrollbar-color: var(--hotink) var(--bg);
   }
   html {
     scrollbar-width: thin;
@@ -100,7 +102,7 @@ button {
   cursor: pointer;
 }
 :focus-visible {
-  outline: 3px solid var(--hot);
+  outline: 3px solid var(--hotink);
   outline-offset: 3px;
 }
 .wrap {
@@ -246,7 +248,7 @@ pre {
   top: 20%;
 }
 .orn .o {
-  fill: var(--hot);
+  fill: var(--hotink);
   stroke: none;
 }
 @media (min-width: 1300px) {
@@ -1007,7 +1009,7 @@ h1 small {
   left: 0;
   width: 20%;
   height: 3px;
-  background: var(--hot);
+  background: var(--hotink);
   transform: translateX(calc(var(--p, 0) * 100%));
 }
 .steps button {
@@ -1105,7 +1107,7 @@ h1 small {
 }
 /* Black cards: the figure in its own colour, over a row of 20 blocks worth 5% each */
 .nums li {
-  --c: #ff6b12;
+  --c: #39ff14;
   background: #000;
   color: #fff;
   border-radius: var(--r);
@@ -1242,7 +1244,7 @@ h1 small {
   height: 0.22em;
   overflow: visible;
   fill: none;
-  stroke: var(--q, #ff6b12);
+  stroke: var(--q, #39ff14);
   stroke-width: 7;
   stroke-linecap: round;
   transition: stroke 0.4s;
@@ -1268,7 +1270,7 @@ h1 small {
 }
 #qname {
   font-weight: 600;
-  color: var(--q, #ff6b12);
+  color: var(--q, #39ff14);
   transition: color 0.4s;
 }
 #qnote {
@@ -1321,7 +1323,7 @@ h1 small {
   font-weight: 500;
 }
 .skills h3 {
-  color: #ff8136;
+  color: #39ff14;
   font: inherit;
   line-height: 1.3;
   letter-spacing: inherit;
@@ -1739,7 +1741,7 @@ h1 small {
   transition: background 0.2s;
 }
 .gate.no {
-  background: var(--hot);
+  background: var(--bad);
 }
 .node {
   position: absolute;
@@ -1839,7 +1841,7 @@ h1 small {
   letter-spacing: -0.04em;
   font-weight: 600;
   margin-bottom: 10px;
-  color: var(--hot);
+  color: var(--bad);
 }
 .build {
   display: grid;
@@ -1897,7 +1899,7 @@ form .tick input {
 form em {
   font-style: normal;
   font-size: 14px;
-  color: var(--hotink);
+  color: var(--badink);
 }
 form em:empty {
   display: none;
@@ -1941,7 +1943,7 @@ form em:empty {
 #contact .in {
   margin-block: auto;
 }
-/* Just the question, the email and one orange string that can be plucked */
+/* Just the question, the email and one neon string that can be plucked */
 #contact h2 {
   font-size: clamp(36px, 7.4vw, 96px);
   letter-spacing: -0.04em;
@@ -2157,6 +2159,7 @@ form em:empty {
   height: 20px;
   border-radius: 4px;
   background: var(--hot);
+  box-shadow: inset 0 0 0 1px var(--hotink);
   will-change: transform;
 }
 #run b::before {
@@ -2237,6 +2240,7 @@ form em:empty {
   inset: 0 4px;
   border-radius: 4px;
   background: var(--hot);
+  box-shadow: inset 0 0 0 1px var(--hotink);
   transition: inset 0.2s;
 }
 #bar:hover b::before,
@@ -2308,11 +2312,11 @@ form em:empty {
     box-shadow 0.2s;
 }
 .hero .now:hover {
-  border-color: var(--hot);
+  border-color: var(--hotink);
 }
 .hero .now.held {
   cursor: grabbing;
-  border-color: var(--hot);
+  border-color: var(--hotink);
   box-shadow: 0 14px 30px #0003;
 }
 /* One word in each big heading gets a coloured block, like your name */
