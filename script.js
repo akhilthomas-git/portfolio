@@ -957,15 +957,17 @@ const defs = {
     });
   }
 
-  /* The job label: drag it and it stays where it is dropped. A quick flick makes it glide, bounce off the edges and stop there; a tap makes it hop */
+  /* The job label: it falls in from the top after the opening animation, bounces and settles. Drag it and it stays where it is dropped, leaning left or right the way it was moved. A quick flick makes it glide, bounce off the edges and stop there; a tap makes it hop */
   {
     const pill = document.querySelector('.hero .now'),
       hero = pill.closest('.hero');
-    const TILT = -6,
-      level = () => Math.round((a - TILT) / 360) * 360 + TILT;
+    const TILT = 6;
+    let lean = -TILT,
+      falling = false; // lean: minus is left, plus is right
+    const level = () => Math.round((a - lean) / 360) * 360 + lean;
     let x = 0,
       y = 0,
-      a = TILT,
+      a = lean,
       vx = 0,
       vy = 0,
       va = 0,
@@ -1003,6 +1005,7 @@ const defs = {
       if (x < b.l || x > b.r) {
         x = x < b.l ? b.l : b.r;
         hit(vx);
+        lean = x === b.l ? TILT : -TILT;
         vx *= -0.7;
         va *= -0.7;
       }
@@ -1015,7 +1018,7 @@ const defs = {
       if (Math.abs(va) < 60) a += (level() - a) * Math.min(1, dt * 10);
       if (Math.hypot(vx, vy) < 8 && Math.abs(va) < 8 && Math.abs(level() - a) < 0.2) {
         vx = vy = va = 0;
-        a = TILT;
+        a = lean;
         place();
         return;
       }
@@ -1030,6 +1033,7 @@ const defs = {
     pill.addEventListener('pointerdown', (e) => {
       if (e.button) return;
       cancelAnimationFrame(frame);
+      falling = false;
       pill.setPointerCapture(e.pointerId);
       pill.classList.add('held');
       grab = {
@@ -1039,6 +1043,7 @@ const defs = {
         sy: e.clientY,
         px: e.clientX,
         py: e.clientY,
+        turn: e.clientX,
         t: performance.now(),
         moved: false,
       };
@@ -1058,7 +1063,12 @@ const defs = {
       grab.t = now;
       x = Math.min(b.r, Math.max(b.l, e.clientX - grab.dx));
       y = Math.min(b.b, Math.max(b.t, e.clientY - grab.dy));
-      if (!calm) a += (level() + Math.max(-16, Math.min(16, vx / 60)) - a) * 0.2;
+      if (Math.abs(e.clientX - grab.turn) > 10) {
+        lean = e.clientX > grab.turn ? TILT : -TILT;
+        grab.turn = e.clientX;
+      }
+      if (calm) a = lean;
+      else a += (level() + Math.max(-16, Math.min(16, vx / 60)) - a) * 0.2;
       place();
     });
     const drop = (e) => {
@@ -1082,14 +1092,50 @@ const defs = {
     pill.addEventListener('pointerup', drop);
     pill.addEventListener('pointercancel', drop);
     addEventListener('resize', () => {
-      if (!grab && (x || y)) {
+      if (!grab && !falling && (x || y)) {
         const b = box();
         x = Math.min(b.r, Math.max(b.l, x));
         y = Math.min(b.b, Math.max(b.t, y));
         place();
       }
     });
-    opened(() => hop(pill, 2300));
+    /* The fall: gravity, a bounce at half speed each time, and a swing to the other side on every landing */
+    const fall = (now) => {
+      const dt = Math.min(0.03, Math.max(0, (now - last) / 1000));
+      last = now;
+      vy += 2600 * dt;
+      y += vy * dt;
+      if (y >= 0 && vy > 0) {
+        y = 0;
+        if (vy > 260) squish(pill);
+        if (vy < 150) {
+          vy = 0;
+          lean = -TILT;
+          falling = false;
+          go();
+          return;
+        }
+        vy *= -0.52;
+        swing *= -0.75;
+      }
+      a += (swing - a) * Math.min(1, dt * 9);
+      place();
+      frame = requestAnimationFrame(fall);
+    };
+    let swing = 18;
+    if (!calm) {
+      falling = true;
+      a = swing;
+      y = -(pill.offsetTop + pill.offsetHeight + 60);
+      place();
+      opened(() =>
+        setTimeout(() => {
+          y = -(pill.offsetTop + pill.offsetHeight + 60);
+          last = performance.now();
+          frame = requestAnimationFrame(fall);
+        }, 700),
+      );
+    }
   }
 
   /* Headline letters hop under the mouse, and once in a wave when the page opens */
