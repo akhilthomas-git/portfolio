@@ -6,7 +6,7 @@ My personal portfolio: a responsive, animated single-page site in plain HTML, CS
 
 ## What's on it
 
-- **Opening animation:** curly braces stretch around my stack, settle on my name, then part like a curtain
+- **Opening animation:** curly braces stretch around my stack, then my name, which flies into the headline while the braces shrink into the smiley tile
 - **Portrait in code symbols:** drawn on a canvas; the symbols move away from the mouse and scatter on a click
 - **Things to play with:** a job label to drag or flick around, headings that hop, and a string to pluck by the email address
 - **At a glance:** experience timeline, a stack of cards to shuffle, and a live clock for Kochi

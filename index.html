@@ -22,13 +22,16 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div id="load" aria-hidden="true"><b>{</b><b>}</b><span></span></div>
+    <div id="load" aria-hidden="true">
+      <div><b>{</b><b>}</b></div>
+      <span></span>
+    </div>
     <script>
-      /* Opening animation: braces stretch around the tools I use, then my name, then part like a curtain. It waits for the fonts, never longer than about three seconds, and a click or key skips it */
+      /* Opening animation: braces stretch around the tools I use, then my name. The name then flies to its place in the headline while the black sheet shrinks into the smiley tile and the braces become its face. It waits for the fonts, never longer than about three seconds, and a click or key skips ahead */
       if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
         const root = document.documentElement,
           box = document.getElementById('load'),
-          word = box.lastChild;
+          [sheet, word] = box.children;
         const words = ['React', 'Node.js', 'Express', 'MongoDB', 'LangGraph.js'],
           name = 'Akhil Thomas',
           t0 = performance.now();
@@ -43,29 +46,92 @@
           word.classList.add('in');
           box.style.setProperty('--w', word.offsetWidth + 'px');
         };
-        const part = () => {
+        const mid = (el) => {
+          const b = el.getBoundingClientRect();
+          return [b.x + b.width / 2, b.y + b.height / 2];
+        };
+        const land = () => {
           if (open) return;
           open = true;
           clearTimeout(timer);
-          root.classList.replace('loading', 'opening');
-          dispatchEvent(new Event('opened'));
-          ['pointerdown', 'keydown'].forEach((n) => removeEventListener(n, part));
-          setTimeout(() => {
+          ['pointerdown', 'keydown'].forEach((n) => removeEventListener(n, land));
+          if (word.className !== 'name in') say(name, 'name');
+          const face = document.querySelector('.face'),
+            me = document.querySelector('.me'),
+            f = face?.getBoundingClientRect();
+          const start = () => {
+            root.classList.replace('loading', 'opening');
+            dispatchEvent(new Event('opened'));
+          };
+          const done = () => {
             root.classList.remove('opening');
             box.remove();
-          }, 900);
+          };
+          /* The first screen is not showing, for example after a refresh further down the page: just fade */
+          if (!me || !f || f.bottom < 0 || f.top > innerHeight) {
+            start();
+            box.animate({ opacity: [1, 0] }, { duration: 350, fill: 'both' }).onfinish = done;
+            return;
+          }
+          const time = { duration: 800, easing: 'cubic-bezier(.7,0,.15,1)', fill: 'both' };
+          word.getAnimations().forEach((a) => a.finish());
+          const [wx, wy] = mid(word),
+            [mx, my] = mid(me);
+          word.animate(
+            {
+              translate: ['-50% -50%', `calc(-50% + ${mx - wx}px) calc(-50% + ${my - wy}px)`],
+              scale: [1, me.offsetWidth / word.offsetWidth],
+            },
+            time,
+          );
+          sheet.animate(
+            {
+              clipPath: [
+                'inset(0px 0px 0px 0px round 0px)',
+                `inset(${f.top}px ${innerWidth - f.right}px ${innerHeight - f.bottom}px ${f.left}px round 8px)`,
+              ],
+            },
+            time,
+          );
+          sheet.animate(
+            [{ background: '#000' }, { background: '#000', offset: 0.5 }, { background: getComputedStyle(face).backgroundColor }],
+            time,
+          );
+          [...sheet.children].forEach((b, n) => {
+            b.getAnimations().forEach((a) => a.finish());
+            const [x, y] = mid(b),
+              s = (f.height * 0.5) / parseFloat(getComputedStyle(b).fontSize),
+              aside = new DOMMatrix(getComputedStyle(b).transform).e * (1 - s);
+            b.animate(
+              [
+                { translate: '0 0', scale: 1, color: getComputedStyle(b).color },
+                {
+                  translate: `${f.x + f.width * (n ? 0.81 : 0.19) - x + aside}px ${f.y + f.height * 0.48 - y}px`,
+                  scale: s,
+                  color: '#000',
+                },
+              ],
+              time,
+            );
+          });
+          setTimeout(start, 300);
+          setTimeout(() => {
+            done();
+            face.animate([{ scale: '1' }, { scale: '1.18 .86' }, { scale: '.94 1.1' }, { scale: '1' }], { duration: 420 });
+            me.animate([{ scale: '1' }, { scale: '1.05 .92' }, { scale: '.99 1.03' }, { scale: '1' }], { duration: 420 });
+          }, 800);
         };
         const next = () => {
           if (i >= words.length && (ready || performance.now() - t0 > 2400)) {
             say(name, 'name');
-            timer = setTimeout(part, 620);
+            timer = setTimeout(land, 620);
             return;
           }
           say(words[i++ % words.length]);
           timer = setTimeout(next, 210);
         };
-        root.classList.add('loading');
-        ['pointerdown', 'keydown'].forEach((n) => addEventListener(n, part));
+        root.classList.add('loading', 'landed');
+        ['pointerdown', 'keydown'].forEach((n) => addEventListener(n, land));
         addEventListener('DOMContentLoaded', () => {
           (document.fonts?.ready || Promise.resolve()).then(() => {
             ready = true;
